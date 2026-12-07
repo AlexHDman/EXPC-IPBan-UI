@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/IPBan-Hacker.webp" width="100%" alt="EXPC IPBan UI — проверка IP-адреса и блокировка доступа / IP address check and access denial"></p>
+
 # EXPC IPBan UI
 
 [Русский](#ru) · [English](#en)
