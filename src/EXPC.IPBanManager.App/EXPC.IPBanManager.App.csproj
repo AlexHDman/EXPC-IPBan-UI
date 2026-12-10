@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <AssemblyName>EXPC.IPBanManager</AssemblyName><ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\EXPC-IPBan.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile><PublishTrimmed>false</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\EXPC.IPBanManager.Infrastructure.Windows\EXPC.IPBanManager.Infrastructure.Windows.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\logo_Header_left.png" Link="Brand\logo_Header_left.png"/>
+    <Resource Include="..\..\assets\logo_Footer_left_ui.png" Link="Brand\logo_Footer_left_ui.png"/>
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Strings.json" LogicalName="EXPC.Strings.json"/></ItemGroup>
+</Project>

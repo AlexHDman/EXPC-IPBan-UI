@@ -1,0 +1,2384 @@
+{
+  "Starting": { "ru": "Запуск...", "en": "Starting..." },
+  "InstallUnavailable": { "ru": "⚠ Установка временно недоступна", "en": "⚠ Installation temporarily unavailable" },
+  "InstallNotRequired": { "ru": "Установка не требуется", "en": "Installation not required" },
+  "InstallHardReboot": { "ru": "Windows ожидает завершения системного обслуживания.", "en": "Windows servicing is awaiting a restart." },
+  "InstallNextReboot": { "ru": "Перезагрузите компьютер и повторите проверку.", "en": "Restart the computer and check again." },
+  "InstallNextCheck": { "ru": "Повторите проверку; при ошибке откройте полный журнал.", "en": "Check again; open the full log if the check fails." },
+  "InstallNextInstaller": { "ru": "Дождитесь завершения установки. Если маркер остаётся, проверьте раздел восстановления.", "en": "Wait for installation to finish. If the marker remains, inspect Recovery." },
+  "InstallNextRecovery": { "ru": "Откройте «Обновление / Восстановление» и проверьте состояние установки.", "en": "Open Update / Recovery and inspect the installation state." },
+  "InstallNextProtection": { "ru": "Перейдите к проверке защиты 6-24-30.", "en": "Continue to the 6-24-30 protection check." },
+  "InstallCheckAgain": { "ru": "Проверить снова", "en": "Check again" },
+  "InstallPrerequisiteOnly": { "ru": "Проверка среды — не завершённая установка", "en": "Prerequisite check — not a completed installation" },
+  "RebootSoftNotice": { "ru": "⚠ Есть отложенные файловые операции. Это не системное требование перезагрузки; установка IPBan не блокируется только из-за этой очереди.", "en": "⚠ Pending file operations are advisory, not a Windows servicing restart requirement. This queue alone does not block IPBan installation." },
+  "RebootAdvisory": { "ru": "ОТЛОЖЕННЫЕ ФАЙЛЫ · РЕКОМЕНДАЦИЯ", "en": "PENDING FILES · ADVISORY" },
+  "RebootIPBanQueued": { "ru": "В очереди перезагрузки есть файловые операции с установкой IPBan; запись новых файлов сейчас небезопасна.", "en": "Queued restart-time file operations affect the IPBan installation; writing a new payload is unsafe." },
+  "InstallStage.NotStarted": { "ru": "— НЕ НАЧАТО", "en": "— NOT STARTED" },
+  "InstallStage.Ready": { "ru": "○ ГОТОВО К ШАГУ", "en": "○ READY" },
+  "InstallStage.Running": { "ru": "● ВЫПОЛНЯЕТСЯ", "en": "● RUNNING" },
+  "InstallStage.Pass": { "ru": "✓ ВЫПОЛНЕНО", "en": "✓ PASS" },
+  "InstallStage.Attention": { "ru": "⚠ ТРЕБУЕТ ВНИМАНИЯ", "en": "⚠ ATTENTION" },
+  "InstallStage.Fail": { "ru": "✕ ОШИБКА", "en": "✕ FAIL" },
+  "CardProtectedHero": { "ru": "КОМПЬЮТЕР ЗАЩИЩЁН", "en": "COMPUTER PROTECTED" },
+  "CardSlogan": { "ru": "ЗАЩИТА. КОНТРОЛЬ. СПОКОЙСТВИЕ.", "en": "PROTECTION. CONTROL. PEACE OF MIND." },
+  "CardPolicySequence": { "ru": "6 попыток · 24 часа · 7 дней · 30 дней", "en": "6 attempts · 24 hours · 7 days · 30 days" },
+  "CardPolicyInactive": { "ru": "6-24-30 НЕ НАСТРОЕНО", "en": "6-24-30 NOT CONFIGURED" },
+  "CardVerified": { "ru": "✓ ПОДТВЕРЖДЕНО", "en": "✓ VERIFIED" },
+  "CardUnverified": { "ru": "— НЕ ПОДТВЕРЖДЕНО", "en": "— NOT VERIFIED" },
+  "ActiveBlocksTab": { "ru": "Текущие блокировки", "en": "Current blocks" },
+  "RecentBlocksTab": { "ru": "История блокировок", "en": "Block history" },
+  "StepDescription.0": { "ru": "Прочитать состояние службы, файлов и Firewall.", "en": "Read service, files and Firewall state." },
+  "StepDescription.1": { "ru": "Установить IPBan и проверить регистрацию службы.", "en": "Install IPBan and verify its service registration." },
+  "StepDescription.2": { "ru": "Настроить личный список доверенных адресов.", "en": "Configure your personal trusted addresses." },
+  "StepDescription.3": { "ru": "Применить профиль с проверкой результата.", "en": "Apply the policy and verify its result." },
+  "StepDescription.4": { "ru": "Проверить реальное применение правил.", "en": "Check actual rule enforcement." },
+  "StepDescription.5": { "ru": "Открыть сводку защиты и текущую активность.", "en": "Open protection summary and current activity." },
+  "ManagerCurrent": { "ru": "✓ Текущая версия Manager", "en": "✓ Current Manager version" },
+  "BlockSetSemantics": { "ru": "В Firewall могут быть дополнительные адреса. Отсутствует — разность наборов адресов, а не вычитание счётчиков.", "en": "Firewall may contain additional addresses. Missing is the set difference, not subtraction of counters." },
+  "BlockCountReview": { "ru": "⚠ Несогласованность диагностических данных. Значения не исправлены — требуется проверка.", "en": "⚠ Inconsistent diagnostic data. Values were not corrected; review is required." },
+  "RecoveryVerifyFailed": { "ru": "Проверка восстановления не пройдена: ", "en": "Recovery verification failed: " },
+  "BackendRecoveryVerified": { "ru": "Lifecycle восстановления проверен; состояние защиты оценивается отдельно.", "en": "Recovery lifecycle verified; protection health evaluated separately." },
+  "RecoveryReinstallCompleted": { "ru": "✓ Переустановка завершена", "en": "✓ Reinstallation completed" },
+  "RecoveryRepairCompleted": { "ru": "✓ Восстановление завершено", "en": "✓ Repair completed" },
+  "RecoveryProtectionAttention": { "ru": "⚠ Защита требует внимания", "en": "⚠ Protection requires attention" },
+  "RecoveryPermanentBlocksMissing": { "ru": "Постоянные блокировки не полностью применены в Firewall.", "en": "Permanent blocks are not fully applied in Firewall." },
+  "RecoveryAdditionalActions": { "ru": "Дополнительные действия", "en": "Additional actions" },
+  "BlockDeltaCounts": { "ru": "Ожидалось: {0} · В Firewall: {1} · Отсутствует: {2}", "en": "Expected: {0} · In Firewall: {1} · Missing: {2}" },
+  "ShowBlockDifferences": { "ru": "Показать расхождения", "en": "Show differences" },
+  "NoMissingBlocks": { "ru": "Отсутствующих блокировок нет", "en": "No missing blocks" },
+  "MissingBlockLabel": { "ru": "Отсутствует", "en": "Missing" },
+  "ExpectedBlockLabel": { "ru": "Ожидается", "en": "Expected" },
+  "EffectiveBlockLabel": { "ru": "Эффективно", "en": "Effective" },
+  "BlockAddressExpression": { "ru": "Адрес / выражение", "en": "Address / expression" },
+  "BlockDifferenceStatus": { "ru": "Состояние", "en": "Status" },
+  "issue.BLOCK_COUNT_UNAVAILABLE": { "ru": "Для диапазонов/CIDR точный подсчёт недоступен; показаны исходные выражения, без вывода о расхождениях.", "en": "Exact range/CIDR counts are unavailable; original expressions are shown without assuming differences." },
+  "verify.BLACKLIST_CONFIG": { "ru": "постоянный чёрный список не сохранён в конфигурации", "en": "permanent blacklist was not preserved in configuration" },
+  "verify.FIREWALL_SCOPE": { "ru": "область действия Firewall не подтверждена", "en": "Firewall scope is not verified" },
+  "verify.FIREWALL_STALE": { "ru": "данные Firewall устарели", "en": "Firewall evidence is stale" },
+  "verify.BLACKLIST_FIREWALL": { "ru": "постоянные блокировки не применены", "en": "permanent blocks are not covered" },
+  "nav.protection": { "ru": "Проверка / Защита 6-24-30", "en": "Check / 6-24-30 Protection" },
+  "nav.maintenance": { "ru": "Обновление / Восстановление", "en": "Update / Recovery" },
+  "nav.system": { "ru": "Служба IPBan / Настройки", "en": "IPBan Service / Settings" },
+  "BrandTagline": { "ru": "Защита RDP от перебора и взлома", "en": "RDP brute-force and intrusion protection" },
+  "WhitelistApplied": { "ru": "✓ Белый список применён", "en": "✓ Trusted list applied" },
+  "PermanentBlacklist": { "ru": "Постоянный чёрный список", "en": "Permanent blacklist" },
+  "issue.DYNAMIC_ENFORCEMENT_MISSING": { "ru": "Динамические блокировки: активный бан не покрыт IPBan_Block_*", "en": "Dynamic blocks: active ban not covered by IPBan_Block_*" },
+  "issue.BAN_EVIDENCE_STALE": { "ru": "Состояние временных банов устарело — повторите проверку", "en": "Temporary-ban evidence is stale — check again" },
+  "verify.BAN_EVIDENCE_STALE": { "ru": "Данные о временных банах устарели", "en": "Temporary-ban evidence is stale" },
+  "AttentionOpen": { "ru": "Требуется внимание — причины", "en": "Attention required — reasons" },
+  "IssueOpen": { "ru": "Открыть", "en": "Open" },
+  "issue.REBOOT_REQUIRED": { "ru": "Windows ожидает перезагрузку", "en": "Windows restart is pending" },
+  "issue.INSTALLER_ACTIVE": { "ru": "Установка ещё не завершена", "en": "Installation is not complete" },
+  "issue.PROBE_ERROR": { "ru": "Диагностика не завершена — обновите проверку", "en": "Diagnostics incomplete — refresh the check" },
+  "issue.NOT_INSTALLED": { "ru": "IPBan не установлен", "en": "IPBan is not installed" },
+  "issue.CONFIG_INVALID": { "ru": "Конфигурация IPBan некорректна", "en": "IPBan configuration is invalid" },
+  "issue.RECOVERY_REQUIRED": { "ru": "Установка требует восстановления", "en": "Installation requires recovery" },
+  "issue.SERVICE_STOPPED": { "ru": "Служба IPBan не работает", "en": "IPBan service is not running" },
+  "issue.PROCESS_IDENTITY_INVALID": { "ru": "Процесс IPBan не подтверждён", "en": "IPBan process identity is not confirmed" },
+  "issue.PROFILE_INACTIVE": { "ru": "В загруженной конфигурации профиль 6-24-30 не активен", "en": "6-24-30 is not active in the loaded configuration" },
+  "PolicyMismatchKeys": { "ru": "Параметры эффективной конфигурации не соответствуют профилю", "en": "Effective configuration parameters do not match the profile" },
+  "issue.FIREWALL_UNREADABLE": { "ru": "Firewall недоступен для проверки", "en": "Firewall cannot be verified" },
+  "issue.EVIDENCE_STALE": { "ru": "Данные Firewall устарели — обновите проверку", "en": "Firewall evidence is stale — refresh the check" },
+  "issue.FIREWALL_DISABLED": { "ru": "Windows Firewall отключён", "en": "Windows Firewall is disabled" },
+  "issue.RULE_SCOPE_UNVERIFIED": { "ru": "Область действия правил Firewall не подтверждена", "en": "Firewall rule scope is not verified" },
+  "issue.DYNAMIC_RULE_DISABLED": { "ru": "Динамические блокировки: правило IPBan_Block_* отключено", "en": "Dynamic blocks: IPBan_Block_* rule is disabled" },
+  "issue.PERMANENT_BLACKLIST_MISMATCH": { "ru": "Постоянный чёрный список: отсутствует покрытие в IPBan_GlobalBlacklist_*", "en": "Permanent blacklist: missing coverage in IPBan_GlobalBlacklist_*" },
+  "FirewallCategory.Whitelist": { "ru": "Доверенный список", "en": "Trusted whitelist" },
+  "FirewallCategory.PermanentBlacklist": { "ru": "Постоянный чёрный список", "en": "Permanent blacklist" },
+  "FirewallCategory.DynamicBlocks": { "ru": "Динамические блокировки", "en": "Dynamic blocks" },
+  "RuleFamily": { "ru": "Семейство правил", "en": "Rule family" },
+  "FirewallCoverageDetails": { "ru": "Покрытие списков в Firewall", "en": "Firewall list coverage" },
+  "issue.TRUSTED_LIST_MISMATCH": { "ru": "Доверенные адреса не полностью применены в Firewall", "en": "Trusted addresses are not fully covered by Firewall" },
+  "issue.ENFORCEMENT_CONFIRMED": { "ru": "✓ Блокировки подтверждены правилами Firewall", "en": "✓ Blocks confirmed in Firewall rules" },
+  "issue.NO_CURRENT_BLOCKS": { "ru": "— Активных блокировок сейчас нет", "en": "— No current blocks; enforcement not yet observed" },
+  "ReadyBadge": { "ru": "● ГОТОВО", "en": "● READY" },
+  "ServiceTitle": { "ru": "Служба IPBan", "en": "IPBan Service" },
+  "ConfigTitle": { "ru": "Конфигурация", "en": "Configuration" },
+  "BlockRuleTitle": { "ru": "Правило блокировки", "en": "Block rule" },
+  "TrustedCoverage": { "ru": "Доверенные адреса", "en": "Trusted coverage" },
+  "EnforcementTitle": { "ru": "Применение защиты", "en": "Protection enforcement" },
+  "ProtectionChecks": { "ru": "Проверка", "en": "Check" },
+  "PolicySequence": { "ru": "6 попыток → 24 часа → 7 дней → 30 дней", "en": "6 attempts → 24 hours → 7 days → 30 days" },
+  "PolicyPersistence": { "ru": "Профиль хранится в конфигурации IPBan. Проверка читает фактические настройки, включая override.", "en": "The profile is stored in IPBan configuration. Verification reads effective settings, including overrides." },
+  "PolicyReapply": { "ru": "Применить повторно", "en": "Reapply policy" },
+  "PolicyTitle": { "ru": "Защита 6-24-30", "en": "6-24-30 Protection" },
+  "ManagerUpdateLocal": { "ru": "Manager обновляется установкой нового Setup-x64.exe поверх текущей версии. Данные IPBan сохраняются.", "en": "Update Manager by installing the new Setup-x64.exe over the current version. IPBan data is preserved." },
+  "DangerZone": { "ru": "Опасные действия — дополнительные параметры", "en": "Dangerous actions — advanced options" },
+  "DangerExplanation": { "ru": "Изменяют установку IPBan. Требуется отдельное inline-подтверждение и резервная копия.", "en": "These change the IPBan installation. Separate inline confirmation and a backup are required." },
+  "FailedLoginMetric": { "ru": "Попыток входа / 1 час", "en": "Failed login attempts / 1h" },
+  "UniqueSourceMetric": { "ru": "Уникальных IP / 1 час", "en": "Unique source IPs / 1h" },
+  "ActiveBlockMetric": { "ru": "Активных блокировок", "en": "Active blocks" },
+  "NewBlockMetric": { "ru": "Новых блокировок / 1 час", "en": "New bans / 1h" },
+  "LastBanMetric": { "ru": "Последняя запись о блокировке", "en": "Latest recorded ban" },
+  "ObservedAt": { "ru": "Проверено", "en": "Observed" },
+  "MetricScope": { "ru": "Security 4625: неудачные входы всех типов. Уникальные IP — записанные источники, не число атакующих. «—» означает отсутствие полных данных.", "en": "Security 4625: failed logins of all types. Unique IPs are recorded sources, not attacker counts. “—” means complete data is unavailable." },
+  "ActivityTitle": { "ru": "Активность защиты", "en": "Protection activity" },
+  "ActivityUnavailable": { "ru": "Нет доступных записей об активности", "en": "No activity records available" },
+  "ActivityIncomplete": { "ru": "Источники неполны или устарели. История не доказывает текущую блокировку.", "en": "Sources are incomplete or stale. History does not prove current enforcement." },
+  "activity.Attempt": { "ru": "Попытка входа", "en": "Failed login" },
+  "activity.Detected": { "ru": "IPBan обнаружил", "en": "Detected by IPBan" },
+  "activity.Threshold": { "ru": "Порог IPBan", "en": "IPBan threshold" },
+  "activity.Ban": { "ru": "Решение IPBan: блокировка", "en": "IPBan ban decision" },
+  "activity.Unblocked": { "ru": "IPBan: разблокировка (журнал)", "en": "IPBan unban (log)" },
+  "activity.FirewallApplied": { "ru": "✓ Firewall применён", "en": "✓ Firewall applied" },
+  "ExportProtectionCard": { "ru": "Карточка", "en": "Card" },
+  "CardUnavailableState": { "ru": "Дождитесь успешной проверки состояния системы", "en": "Wait for a successful system-state check" },
+  "CardUnavailableBusy": { "ru": "Дождитесь завершения текущей операции", "en": "Wait for the current operation to finish" },
+  "CardUnavailableConfirmation": { "ru": "Завершите или отмените текущее подтверждение", "en": "Complete or cancel the pending confirmation" },
+  "CardEnforcementConfirmed": { "ru": "✓ Блокировки подтверждены Windows Firewall", "en": "✓ Blocks verified by Windows Firewall" },
+  "CardEnforcementLabel": { "ru": "Применение блокировок", "en": "Block enforcement" },
+  "CardPolicyActive": { "ru": "6-24-30 АКТИВНА", "en": "6-24-30 ACTIVE" },
+  "CardActive": { "ru": "✓ АКТИВНА", "en": "✓ ACTIVE" },
+  "CardSaved": { "ru": "Карточка защиты сохранена", "en": "Protection card saved" },
+  "CardPrivacy": { "ru": "Без IP-адресов, имён пользователей и журналов", "en": "No IP addresses, usernames or raw logs" },
+  "TrustedNoChanges": { "ru": "Изменений нет", "en": "No changes" },
+  "state.Stopping IPBan service": { "ru": "Остановка IPBan...", "en": "Stopping IPBan..." },
+  "state.Service stopped": { "ru": "Служба остановлена", "en": "Service stopped" },
+  "state.Waiting for IPBan process": { "ru": "Ожидание завершения процесса...", "en": "Waiting for IPBan process..." },
+  "state.Terminating positively identified IPBan process": { "ru": "Завершение подтверждённого процесса IPBan...", "en": "Terminating positively identified IPBan process..." },
+  "state.IPBan process exited": { "ru": "Процесс IPBan завершён", "en": "IPBan process exited" },
+  "state.Waiting for file handles": { "ru": "Освобождение базы данных...", "en": "Waiting for database/file handles..." },
+  "state.Files released": { "ru": "✓ IPBan полностью остановлен", "en": "✓ IPBan fully stopped" },
+  "state.Backup completed": { "ru": "Backup завершён", "en": "Backup completed" },
+  "state.Recovery continuing": { "ru": "Продолжение восстановления...", "en": "Recovery continuing..." },
+  "HeaderRunning": { "ru": "✓ РАБОТАЕТ", "en": "✓ RUNNING" },
+  "HeaderPolicyActive": { "ru": "6-24-30 АКТИВНО", "en": "6-24-30 ACTIVE" },
+  "RestoreWindow": { "ru": "Восстановить", "en": "Restore" },
+  "UI000": {
+    "ru": "Требуется перезагрузка Windows",
+    "en": "Windows restart required"
+  },
+  "UI001": {
+    "ru": "Восстановление временно недоступно",
+    "en": "Recovery is temporarily unavailable"
+  },
+  "UI002": {
+    "ru": "Требуется проверка",
+    "en": "Check required"
+  },
+  "UI003": {
+    "ru": "Перезагрузите Windows и нажмите «Обновить диагностику».",
+    "en": "Restart Windows, then select Refresh diagnostics."
+  },
+  "UI004": {
+    "ru": "Устраните указанную причину и нажмите «Обновить диагностику».",
+    "en": "Resolve the reported issue, then select Refresh diagnostics."
+  },
+  "UI005": {
+    "ru": "Не требуется — установка HEALTHY.",
+    "en": "Not required — installation is HEALTHY."
+  },
+  "UI006": {
+    "ru": "IPBan не установлен; используйте установку.",
+    "en": "IPBan is not installed; use Install."
+  },
+  "UI007": {
+    "ru": "Зависшая служба: требуется переустановка с проверкой процесса.",
+    "en": "Hung service: reinstall with process verification."
+  },
+  "UI008": {
+    "ru": "Repair требует исправный EXE.",
+    "en": "Repair requires a valid EXE."
+  },
+  "UI009": {
+    "ru": "Repair требует корректный XML.",
+    "en": "Repair requires valid XML."
+  },
+  "UI010": {
+    "ru": "Восстановить регистрацию и запустить службу; EXE и XML сохраняются.",
+    "en": "Restore registration and start the service; preserve EXE and XML."
+  },
+  "UI011": {
+    "ru": "Повреждённый XML: переустановка поверх заблокирована; доступна Force Reinstall.",
+    "en": "Invalid XML: reinstall-over is blocked; Force Reinstall is available."
+  },
+  "UI012": {
+    "ru": "Ручная переустановка с сохранением конфигурации и данных.",
+    "en": "Manual reinstall preserving configuration and data."
+  },
+  "UI013": {
+    "ru": "Backup и сохранение старой папки; установка заново и профиль 6-24-30.",
+    "en": "Back up and retain the old folder; reinstall and apply 6-24-30."
+  },
+  "UI014": {
+    "ru": "⚠ Восстановление заблокировано",
+    "en": "⚠ Recovery blocked"
+  },
+  "UI015": {
+    "ru": "Сначала устраните причину",
+    "en": "Resolve the issue first"
+  },
+  "UI016": {
+    "ru": "✓ Восстановление не требуется",
+    "en": "✓ Recovery not required"
+  },
+  "UI017": {
+    "ru": "Восстановление не требуется",
+    "en": "Recovery not required"
+  },
+  "UI018": {
+    "ru": "Reinstall over и Force Reinstall доступны только как ручные операции.",
+    "en": "Reinstall over and Force Reinstall are manual operations only."
+  },
+  "UI019": {
+    "ru": "— IPBan не установлен",
+    "en": "— IPBan not installed"
+  },
+  "UI020": {
+    "ru": "Установить IPBan",
+    "en": "Install IPBan"
+  },
+  "UI021": {
+    "ru": "Используйте страницу установки; восстанавливать пока нечего.",
+    "en": "Use the installation page; there is nothing to recover yet."
+  },
+  "UI022": {
+    "ru": "Путь службы не подтверждён. Проверьте подробную диагностику.",
+    "en": "Service path is not verified. Check detailed diagnostics."
+  },
+  "UI023": {
+    "ru": "Состояние UNKNOWN. Сначала выполните диагностику.",
+    "en": "State UNKNOWN. Run diagnostics first."
+  },
+  "UI024": {
+    "ru": "Обнаружен installer marker. Завершите установку и повторите проверку.",
+    "en": "Installer marker found. Finish installation and check again."
+  },
+  "UI025": {
+    "ru": "Требуется перезагрузка Windows. После неё повторите проверку.",
+    "en": "Windows restart required. Check again after restarting."
+  },
+  "UI026": {
+    "ru": "Проверить состояние",
+    "en": "Check status"
+  },
+  "UI027": {
+    "ru": "IPBan пока не установлен.",
+    "en": "IPBan is not installed yet."
+  },
+  "UI028": {
+    "ru": "Восстановить IPBan",
+    "en": "Recover IPBan"
+  },
+  "UI029": {
+    "ru": "Рекомендуется: ",
+    "en": "Recommended: "
+  },
+  "UI030": {
+    "ru": "Применить мой список",
+    "en": "Apply my list"
+  },
+  "UI031": {
+    "ru": "Добавить trusted IP",
+    "en": "Add trusted IP"
+  },
+  "UI032": {
+    "ru": "В operational Whitelist пока нет адресов.",
+    "en": "Operational Whitelist has no addresses yet."
+  },
+  "UI033": {
+    "ru": "Применить 6-24-30",
+    "en": "Apply 6-24-30"
+  },
+  "UI034": {
+    "ru": "Профиль защиты ещё не настроен.",
+    "en": "Protection profile is not configured yet."
+  },
+  "UI035": {
+    "ru": "Запустить IPBan",
+    "en": "Start IPBan"
+  },
+  "UI036": {
+    "ru": "Служба остановлена; автоматическая блокировка отключена.",
+    "en": "Service stopped; automatic blocking is disabled."
+  },
+  "UI037": {
+    "ru": "Проверить службу",
+    "en": "Check service"
+  },
+  "UI038": {
+    "ru": "Служба не находится в состоянии RUNNING.",
+    "en": "Service is not RUNNING."
+  },
+  "UI039": {
+    "ru": "Проверить Firewall",
+    "en": "Check Firewall"
+  },
+  "UI040": {
+    "ru": "Firewall требует внимания.",
+    "en": "Firewall requires attention."
+  },
+  "UI041": {
+    "ru": "Проверить защиту",
+    "en": "Check protection"
+  },
+  "UI042": {
+    "ru": "Проверьте применение Whitelist и правила Firewall.",
+    "en": "Verify Whitelist application and Firewall rules."
+  },
+  "UI043": {
+    "ru": "Защита активна; дополнительных действий не требуется.",
+    "en": "Protection is active; no further action required."
+  },
+  "UI044": {
+    "ru": "Личный список; ещё не добавлен в ipban.config.",
+    "en": "Private preset; not yet added to ipban.config."
+  },
+  "UI045": {
+    "ru": "Адрес подтверждён в активном правиле Whitelist.",
+    "en": "Address verified in the active Whitelist rule."
+  },
+  "UI046": {
+    "ru": "Состояние конфигурации не подтверждено.",
+    "en": "Configuration state is not verified."
+  },
+  "UI047": {
+    "ru": "Служба IPBan не подтверждена в состоянии RUNNING.",
+    "en": "IPBan service is not verified as RUNNING."
+  },
+  "UI048": {
+    "ru": "Firewall недоступен; применение не подтверждено.",
+    "en": "Firewall unavailable; application not verified."
+  },
+  "UI049": {
+    "ru": "Firewall отключён.",
+    "en": "Firewall is disabled."
+  },
+  "UI050": {
+    "ru": "Адрес не подтверждён активным правилом Whitelist.",
+    "en": "Address not verified in the active Whitelist rule."
+  },
+  "UI051": {
+    "ru": "Не удалось создать application log.\n",
+    "en": "Could not create application log.\n"
+  },
+  "UI052": {
+    "ru": " … [Raw: полная строка]",
+    "en": " … [Raw: full line]"
+  },
+  "UI053": {
+    "ru": "⚠ Показан ограниченный хвост: до ",
+    "en": "⚠ Limited tail shown: up to "
+  },
+  "UI054": {
+    "ru": " MiB / 50 000 строк; исходный файл не изменён.",
+    "en": " MiB / 50,000 lines; source file unchanged."
+  },
+  "UI055": {
+    "ru": "✓ Обновлено — последние записи; доступна полная загрузка.",
+    "en": "✓ Refreshed — latest entries; full loading is available."
+  },
+  "UI056": {
+    "ru": "✓ Обновлено",
+    "en": "✓ Refreshed"
+  },
+  "UI057": {
+    "ru": "— Нет строк",
+    "en": "— No entries"
+  },
+  "UI058": {
+    "ru": "Готово",
+    "en": "Ready"
+  },
+  "UI059": {
+    "ru": "Журнал загружается асинхронно. Исходные файлы доступны только для чтения.",
+    "en": "Log loading is asynchronous. Source files are read-only."
+  },
+  "UI060": {
+    "ru": "Чтение журнала",
+    "en": "Reading log"
+  },
+  "UI061": {
+    "ru": "Полная загрузка с безопасным ограничением объёма…",
+    "en": "Loading with a safe size limit…"
+  },
+  "UI062": {
+    "ru": "Загрузка последних записей…",
+    "en": "Loading latest entries…"
+  },
+  "UI063": {
+    "ru": "— Журнал приложения недоступен",
+    "en": "— Application log unavailable"
+  },
+  "UI064": {
+    "ru": "✕ Ошибка чтения",
+    "en": "✕ Read error"
+  },
+  "UI065": {
+    "ru": "Ошибка чтения",
+    "en": "Read error"
+  },
+  "UI066": {
+    "ru": "Показана часть файла. Загрузите больше при необходимости. ",
+    "en": "Part of the file is shown. Load more if needed. "
+  },
+  "UI067": {
+    "ru": "Просмотр актуален",
+    "en": "View is up to date"
+  },
+  "UI068": {
+    "ru": "Обновлено",
+    "en": "Refreshed"
+  },
+  "UI069": {
+    "ru": "Журнал",
+    "en": "Log"
+  },
+  "UI070": {
+    "ru": "Сначала подтвердите или отмените выбранное действие.",
+    "en": "Confirm or cancel the selected action first."
+  },
+  "UI071": {
+    "ru": "Выполняется текущая операция.",
+    "en": "An operation is in progress."
+  },
+  "UI072": {
+    "ru": "Один IPv4 адрес",
+    "en": "One IPv4 address"
+  },
+  "UI073": {
+    "ru": "Официальная установка без запуска. Затем добавьте trusted IP и примените 6-24-30.",
+    "en": "Official installation without starting. Then add trusted IPs and apply 6-24-30."
+  },
+  "UI074": {
+    "ru": "6 ошибок  →  24 часа  →  7 суток  →  30 суток",
+    "en": "6 failures  →  24 hours  →  7 days  →  30 days"
+  },
+  "UI075": {
+    "ru": "Успешный вход сбрасывает счётчик ошибок.",
+    "en": "A successful login resets the failure counter."
+  },
+  "UI076": {
+    "ru": "Backup и остановка службы выполняются автоматически. Whitelist сохраняется.",
+    "en": "Backup and service stop are automatic. Whitelist is preserved."
+  },
+  "UI077": {
+    "ru": "Этапы операции",
+    "en": "Operation steps"
+  },
+  "UI078": {
+    "ru": "Проверить",
+    "en": "Check"
+  },
+  "UI079": {
+    "ru": "Установка",
+    "en": "Install"
+  },
+  "UI080": {
+    "ru": "Служба",
+    "en": "Service"
+  },
+  "UI081": {
+    "ru": "Процесс",
+    "en": "Process"
+  },
+  "UI082": {
+    "ru": "Папка",
+    "en": "Folder"
+  },
+  "UI083": {
+    "ru": "Версия",
+    "en": "Version"
+  },
+  "UI084": {
+    "ru": "Перезагрузка",
+    "en": "Restart"
+  },
+  "UI085": {
+    "ru": "Проверка",
+    "en": "Check"
+  },
+  "UI086": {
+    "ru": "Установка / файлы",
+    "en": "Installation / files"
+  },
+  "UI087": {
+    "ru": "Защита / Firewall",
+    "en": "Protection / Firewall"
+  },
+  "UI088": {
+    "ru": "★ личный список   ·   ⚙ IPBan config   ·   ✓ активен   ·   ⚠ требует внимания",
+    "en": "★ private preset   ·   ⚙ IPBan config   ·   ✓ active   ·   ⚠ attention"
+  },
+  "UI089": {
+    "ru": "Изменить:  ",
+    "en": "Edit:  "
+  },
+  "UI090": {
+    "ru": "★  Личный список",
+    "en": "★  Private preset"
+  },
+  "UI091": {
+    "ru": "＋ Добавить",
+    "en": "＋ Add"
+  },
+  "UI092": {
+    "ru": "− Удалить",
+    "en": "− Remove"
+  },
+  "UI093": {
+    "ru": "↻ Обновить",
+    "en": "↻ Refresh"
+  },
+  "UI094": {
+    "ru": "★ Применить мой список",
+    "en": "★ Apply my list"
+  },
+  "UI095": {
+    "ru": "Активные блокировки: ",
+    "en": "Active bans: "
+  },
+  "UI096": {
+    "ru": "✕ Firewall недоступен; список не подтверждён.",
+    "en": "✕ Firewall unavailable; list not verified."
+  },
+  "UI097": {
+    "ru": "Разблокировать IPv4 вручную",
+    "en": "Unban IPv4 manually"
+  },
+  "UI098": {
+    "ru": "Разблокировать IP",
+    "en": "Unban IP"
+  },
+  "UI099": {
+    "ru": "Разблокировать выбранный",
+    "en": "Unban selected"
+  },
+  "UI100": {
+    "ru": "Активные блокировки",
+    "en": "Active bans"
+  },
+  "UI101": {
+    "ru": "✓ Активных блокировок нет",
+    "en": "✓ No active bans"
+  },
+  "UI102": {
+    "ru": " записей. Автоматический Unban их не удаляет.",
+    "en": " entries. Automatic Unban does not remove them."
+  },
+  "UI103": {
+    "ru": "— Недавних записей нет.",
+    "en": "— No recent entries."
+  },
+  "UI104": {
+    "ru": "Установлено",
+    "en": "Installed"
+  },
+  "UI105": {
+    "ru": "Доступно",
+    "en": "Available"
+  },
+  "UI106": {
+    "ru": "Проверить обновление",
+    "en": "Check for updates"
+  },
+  "UI107": {
+    "ru": "Обновить IPBan",
+    "en": "Update IPBan"
+  },
+  "UI108": {
+    "ru": "Запуск",
+    "en": "Startup"
+  },
+  "UI109": {
+    "ru": "Остановить службу IPBan",
+    "en": "Stop IPBan service"
+  },
+  "UI110": {
+    "ru": "Запустить службу IPBan",
+    "en": "Start IPBan service"
+  },
+  "UI111": {
+    "ru": "Причина: ",
+    "en": "Reason: "
+  },
+  "UI112": {
+    "ru": "Статус: ",
+    "en": "Status: "
+  },
+  "UI113": {
+    "ru": "Следующее действие: ",
+    "en": "Next action: "
+  },
+  "UI114": {
+    "ru": "РЕКОМЕНДУЕТСЯ: ",
+    "en": "RECOMMENDED: "
+  },
+  "UI115": {
+    "ru": "Обновить диагностику",
+    "en": "Refresh diagnostics"
+  },
+  "UI116": {
+    "ru": "Регистрация службы",
+    "en": "Service registration"
+  },
+  "UI117": {
+    "ru": "Сохранить конфигурацию",
+    "en": "Preserve configuration"
+  },
+  "UI118": {
+    "ru": "Полное восстановление",
+    "en": "Full recovery"
+  },
+  "UI119": {
+    "ru": "Официальная установка → trusted IP → профиль 6-24-30 → проверка.",
+    "en": "Official installation → trusted IPs → 6-24-30 profile → verification."
+  },
+  "UI120": {
+    "ru": "Последовательная защита от неудачных входов. Whitelist сохраняется.",
+    "en": "Progressive protection against failed logins. Whitelist is preserved."
+  },
+  "UI121": {
+    "ru": "Проверенное состояние установки и защиты. Полные сведения — в журнале.",
+    "en": "Verified installation and protection state. Full details are in the log."
+  },
+  "UI122": {
+    "ru": "Личный список и действующая конфигурация IPBan.",
+    "en": "Private preset and operational IPBan configuration."
+  },
+  "UI123": {
+    "ru": "Снятие активной блокировки. Permanent Blacklist не изменяется.",
+    "en": "Remove an active ban. Permanent Blacklist is unchanged."
+  },
+  "UI124": {
+    "ru": "История блокировок из журнала IPBan.",
+    "en": "Ban history from the IPBan log."
+  },
+  "UI125": {
+    "ru": "Проверка официальной версии и безопасное обновление.",
+    "en": "Official release check and safe update."
+  },
+  "UI126": {
+    "ru": "Временная остановка отключает автоматическую защиту.",
+    "en": "A temporary stop disables automatic protection."
+  },
+  "UI127": {
+    "ru": "Восстановление установки с сохранением резервной копии.",
+    "en": "Recover installation with a verified backup."
+  },
+  "UI128": {
+    "ru": "Язык, движение, локальные данные и сведения о приложении.",
+    "en": "Language, motion, local data and application information."
+  },
+  "UI129": {
+    "ru": "— Выполните проверку обновлений.",
+    "en": "— Check for updates first."
+  },
+  "UI130": {
+    "ru": "↑ Доступно обновление",
+    "en": "↑ Update available"
+  },
+  "UI131": {
+    "ru": "✓ Актуальная версия",
+    "en": "✓ Up to date"
+  },
+  "UI132": {
+    "ru": "ВРЕМЯ",
+    "en": "TIME"
+  },
+  "UI133": {
+    "ru": "● Работает",
+    "en": "● Working"
+  },
+  "UI134": {
+    "ru": "✕ Ошибка",
+    "en": "✕ Error"
+  },
+  "UI135": {
+    "ru": "⚠ Внимание",
+    "en": "⚠ Attention"
+  },
+  "UI136": {
+    "ru": "● Готово",
+    "en": "● Ready"
+  },
+  "UI137": {
+    "ru": "Настройки не сохранены",
+    "en": "Settings were not saved"
+  },
+  "UI138": {
+    "ru": "Папка данных",
+    "en": "Data folder"
+  },
+  "UI139": {
+    "ru": "Папка открыта.",
+    "en": "Folder opened."
+  },
+  "UI140": {
+    "ru": "Русский",
+    "en": "Русский"
+  },
+  "UI141": {
+    "ru": "Язык",
+    "en": "Language"
+  },
+  "UI142": {
+    "ru": "Уменьшить движение / Reduced Motion",
+    "en": "Reduced Motion"
+  },
+  "UI143": {
+    "ru": "Автообновление состояния",
+    "en": "Refresh status automatically"
+  },
+  "UI144": {
+    "ru": "Открыть папку данных",
+    "en": "Open data folder"
+  },
+  "UI145": {
+    "ru": "Открыть папку логов",
+    "en": "Open logs folder"
+  },
+  "UI146": {
+    "ru": "Открыть установку IPBan",
+    "en": "Open IPBan installation"
+  },
+  "UI147": {
+    "ru": "Личные данные хранятся отдельно от приложения. Portable и установленная версия используют одну папку данных.",
+    "en": "Private data is stored separately. Portable and installed editions share the same data folder."
+  },
+  "UI148": {
+    "ru": "Локальные пути",
+    "en": "Local paths"
+  },
+  "UI149": {
+    "ru": "Проверка службы IPBan…",
+    "en": "Checking IPBan service…"
+  },
+  "UI150": {
+    "ru": "Проверка конфигурации…",
+    "en": "Checking configuration…"
+  },
+  "UI151": {
+    "ru": "Проверка Firewall…",
+    "en": "Checking Firewall…"
+  },
+  "UI152": {
+    "ru": "Проверка событий и журнала…",
+    "en": "Checking events and log…"
+  },
+  "UI153": {
+    "ru": "Загрузка Whitelist…",
+    "en": "Loading Whitelist…"
+  },
+  "UI154": {
+    "ru": "Проверка Recovery state…",
+    "en": "Checking Recovery state…"
+  },
+  "UI155": {
+    "ru": "Стартовая диагностика завершена",
+    "en": "Startup diagnostics completed"
+  },
+  "UI156": {
+    "ru": "Состояние проверено.",
+    "en": "State verified."
+  },
+  "UI157": {
+    "ru": "Состояние IPBan появится после завершения проверки.",
+    "en": "IPBan status will appear after diagnostics complete."
+  },
+  "UI158": {
+    "ru": "Повторить диагностику",
+    "en": "Retry diagnostics"
+  },
+  "UI159": {
+    "ru": "Стартовая диагностика",
+    "en": "Startup diagnostics"
+  },
+  "UI160": {
+    "ru": "Тип запуска",
+    "en": "Startup type"
+  },
+  "UI161": {
+    "ru": "Защита",
+    "en": "Protection"
+  },
+  "UI162": {
+    "ru": "Блокировок",
+    "en": "Bans"
+  },
+  "UI163": {
+    "ru": "◈  Статус системы",
+    "en": "◈  System status"
+  },
+  "UI164": {
+    "ru": "Ошибки → сроки блокировки",
+    "en": "Failures → ban durations"
+  },
+  "UI165": {
+    "ru": "Защита 6-24-30",
+    "en": "6-24-30 protection"
+  },
+  "UI166": {
+    "ru": "Неудачные входы · 1 час",
+    "en": "Failed logins · 1 hour"
+  },
+  "UI167": {
+    "ru": "События 4625",
+    "en": "Events 4625"
+  },
+  "UI168": {
+    "ru": "Служба удалённого доступа",
+    "en": "Remote access service"
+  },
+  "UI169": {
+    "ru": "Система",
+    "en": "System"
+  },
+  "UI170": {
+    "ru": "Время",
+    "en": "Time"
+  },
+  "UI171": {
+    "ru": "IP адрес",
+    "en": "IP address"
+  },
+  "UI172": {
+    "ru": "Срок",
+    "en": "Duration"
+  },
+  "UI173": {
+    "ru": "Последние блокировки",
+    "en": "Recent bans"
+  },
+  "UI174": {
+    "ru": "Все →",
+    "en": "All →"
+  },
+  "UI175": {
+    "ru": "Последние блокировки",
+    "en": "Recent bans"
+  },
+  "UI176": {
+    "ru": "Восстановление",
+    "en": "Recovery"
+  },
+  "UI177": {
+    "ru": "Служба IPBan",
+    "en": "IPBan service"
+  },
+  "UI178": {
+    "ru": "Настройки",
+    "en": "Settings"
+  },
+  "UI179": {
+    "ru": "Быстрые действия",
+    "en": "Quick actions"
+  },
+  "UI180": {
+    "ru": "Перейти →",
+    "en": "Open →"
+  },
+  "UI181": {
+    "ru": "Мастер установки",
+    "en": "Installation wizard"
+  },
+  "UI182": {
+    "ru": "Следующее действие",
+    "en": "Next action"
+  },
+  "UI183": {
+    "ru": "1 Проверка → 2 Установка → 3 Whitelist\n4 Защита 6-24-30 → 5 Проверка → 6 Готово",
+    "en": "1 Check → 2 Install → 3 Whitelist\n4 Protect 6-24-30 → 5 Verify → 6 Done"
+  },
+  "UI184": {
+    "ru": "Автоматическая защита\nRDP включена",
+    "en": "Automatic RDP\nprotection enabled"
+  },
+  "UI185": {
+    "ru": "Проверенное состояние\nсистемы",
+    "en": "Verified\nsystem state"
+  },
+  "UI186": {
+    "ru": "Диагностика",
+    "en": "Diagnostics"
+  },
+  "UI187": {
+    "ru": "Личный список недоступен (",
+    "en": "Private preset unavailable ("
+  },
+  "UI188": {
+    "ru": "). Исправьте private JSON; файл не перезаписывается.",
+    "en": "). Fix the private JSON; the file will not be overwritten."
+  },
+  "UI189": {
+    "ru": "Дождитесь завершения стартовой диагностики.",
+    "en": "Wait for startup diagnostics to complete."
+  },
+  "UI190": {
+    "ru": "Дождитесь завершения текущей операции.",
+    "en": "Wait for the current operation to complete."
+  },
+  "UI191": {
+    "ru": "Уже установлен; повторная установка не требуется.",
+    "en": "Already installed; reinstallation is not required."
+  },
+  "UI192": {
+    "ru": "IPBan обнаружен. Для исправления используйте Восстановление.",
+    "en": "IPBan detected. Use Recovery to repair it."
+  },
+  "UI193": {
+    "ru": "Требуется исправная установка IPBan.",
+    "en": "A healthy IPBan installation is required."
+  },
+  "UI194": {
+    "ru": "Личный список пуст. Сначала добавьте адреса.",
+    "en": "Private preset is empty. Add addresses first."
+  },
+  "UI195": {
+    "ru": "Дождитесь стабильного состояния службы и обновите диагностику.",
+    "en": "Wait for a stable service state, then refresh diagnostics."
+  },
+  "UI196": {
+    "ru": "Сначала запустите службу IPBan.",
+    "en": "Start IPBan first."
+  },
+  "UI197": {
+    "ru": "Подтверждённое обновление не найдено.",
+    "en": "No verified update found."
+  },
+  "UI198": {
+    "ru": "Проверка обновления",
+    "en": "Checking for updates"
+  },
+  "UI199": {
+    "ru": "Проверка состояния",
+    "en": "Checking status"
+  },
+  "UI200": {
+    "ru": "Операция недоступна",
+    "en": "Operation unavailable"
+  },
+  "UI201": {
+    "ru": "Проверьте адрес",
+    "en": "Check the address"
+  },
+  "UI202": {
+    "ru": "Введите или выберите один IPv4 адрес.",
+    "en": "Enter or select one IPv4 address."
+  },
+  "UI203": {
+    "ru": "Выберите запись",
+    "en": "Select an entry"
+  },
+  "UI204": {
+    "ru": "Выберите адрес в таблице.",
+    "en": "Select an address in the table."
+  },
+  "UI205": {
+    "ru": "Нет записи в выбранном источнике",
+    "en": "No entry in the selected source"
+  },
+  "UI206": {
+    "ru": "Проверьте переключатель ★ / ⚙.",
+    "en": "Check the ★ / ⚙ selector."
+  },
+  "UI207": {
+    "ru": "Установить официальный IPBan без запуска? Installer также настраивает аудит Windows.",
+    "en": "Install official IPBan without starting? The installer also configures Windows auditing."
+  },
+  "UI208": {
+    "ru": "Backup → остановка службы → 6-24-30 → запуск → проверка. Существующий Whitelist сохраняется.",
+    "en": "Backup → stop service → 6-24-30 → start → verify. Existing Whitelist is preserved."
+  },
+  "UI209": {
+    "ru": "Добавить адрес в IPBan config? Будут созданы backup и перезапущена служба.",
+    "en": "Add address to IPBan config? A backup will be created and the service restarted."
+  },
+  "UI210": {
+    "ru": "Удалить только выбранную запись из IPBan config? Backup и перезапуск службы.",
+    "en": "Remove only the selected IPBan config entry? Backup and service restart."
+  },
+  "UI211": {
+    "ru": "Удалить выбранный адрес только из личного списка? Operational Whitelist не изменится.",
+    "en": "Remove the selected address only from the private preset? Operational Whitelist is unchanged."
+  },
+  "UI212": {
+    "ru": "Применить ",
+    "en": "Apply "
+  },
+  "UI213": {
+    "ru": " адресов? Backup → объединение с Whitelist → запуск и проверка. Существующие записи сохраняются.",
+    "en": " addresses? Backup → merge Whitelist → start and verify. Existing entries are preserved."
+  },
+  "UI214": {
+    "ru": "Передать запрос Unban службе IPBan? Permanent Blacklist автоматически не меняется.",
+    "en": "Send an Unban request to IPBan? Permanent Blacklist is unchanged."
+  },
+  "UI215": {
+    "ru": "Обновить ",
+    "en": "Update "
+  },
+  "UI216": {
+    "ru": "? Backup и временная остановка службы.",
+    "en": "? Backup and temporary service stop."
+  },
+  "UI217": {
+    "ru": "Запустить IPBan?",
+    "en": "Start IPBan?"
+  },
+  "UI218": {
+    "ru": "Остановить IPBan? Автоматическая блокировка будет временно отключена.",
+    "en": "Stop IPBan? Automatic blocking will be temporarily disabled."
+  },
+  "UI219": {
+    "ru": "⚠ ПРИНУДИТЕЛЬНАЯ ПЕРЕУСТАНОВКА\nBackup будет создан. Старая установка будет сохранена как BROKEN folder. Регистрация службы будет заменена.",
+    "en": "⚠ FORCE REINSTALL\nA backup will be created. The old installation will be retained as a BROKEN folder. Service registration will be replaced."
+  },
+  "UI220": {
+    "ru": "Восстановить установку? Backup будет создан; служба временно остановится.",
+    "en": "Recover installation? A backup will be created; the service will stop temporarily."
+  },
+  "UI221": {
+    "ru": "Read-only smoke: изменение системы и private preset заблокировано.",
+    "en": "Read-only smoke: system and private preset changes blocked."
+  },
+  "UI222": {
+    "ru": "Не удалось подтвердить текущее состояние. Изменений нет.",
+    "en": "Current state could not be verified. No changes."
+  },
+  "UI223": {
+    "ru": "Состояние обновлено.",
+    "en": "State refreshed."
+  },
+  "UI224": {
+    "ru": "Диагностика требует внимания. Подробности в логе.",
+    "en": "Diagnostics require attention. See the log."
+  },
+  "UI225": {
+    "ru": "Проверка GitHub Release…",
+    "en": "Checking GitHub Release…"
+  },
+  "UI226": {
+    "ru": "Адрес добавлен в личный список.",
+    "en": "Address added to the private preset."
+  },
+  "UI227": {
+    "ru": "Адрес уже есть в личном списке.",
+    "en": "Address already exists in the private preset."
+  },
+  "UI228": {
+    "ru": "Адрес удалён из личного списка. IPBan config не изменён.",
+    "en": "Address removed from the private preset. IPBan config unchanged."
+  },
+  "UI229": {
+    "ru": "Адрес уже отсутствует в личном списке.",
+    "en": "Address is already absent from the private preset."
+  },
+  "UI230": {
+    "ru": "Недоступная операция.",
+    "en": "Operation unavailable."
+  },
+  "UI231": {
+    "ru": "6-24-30 ACTIVE · Firewall и Whitelist проверены.",
+    "en": "6-24-30 ACTIVE · Firewall and Whitelist verified."
+  },
+  "UI232": {
+    "ru": "Служба запущена.",
+    "en": "Service started."
+  },
+  "UI233": {
+    "ru": "Служба остановлена.",
+    "en": "Service stopped."
+  },
+  "UI234": {
+    "ru": " Старая установка сохранена: ",
+    "en": " Old installation retained: "
+  },
+  "UI235": {
+    "ru": "Операция не выполнена (",
+    "en": "Operation failed ("
+  },
+  "UI236": {
+    "ru": "). Подробности в полном логе.",
+    "en": "). See the full log."
+  },
+  "UI237": {
+    "ru": "Установка уже обнаружена; действие отменено.",
+    "en": "Installation already detected; action cancelled."
+  },
+  "UI238": {
+    "ru": "Состояние установки изменилось. Сначала выполните диагностику.",
+    "en": "Installation state changed. Run diagnostics first."
+  },
+  "UI239": {
+    "ru": "Состояние службы изменилось. Проверьте его и повторите действие.",
+    "en": "Service state changed. Check it and retry."
+  },
+  "UI240": {
+    "ru": "Unban требует запущенную службу.",
+    "en": "Unban requires a running service."
+  },
+  "UI241": {
+    "ru": "Подтверждённая версия больше не является обновлением.",
+    "en": "The approved version is no longer an update."
+  },
+  "UI242": {
+    "ru": "Ожидает подтверждения.",
+    "en": "Waiting for confirmation."
+  },
+  "UI243": {
+    "ru": "ПОДТВЕРДИТЬ",
+    "en": "CONFIRM"
+  },
+  "UI244": {
+    "ru": "Подтвердить",
+    "en": "Confirm"
+  },
+  "UI245": {
+    "ru": "Отмена",
+    "en": "Cancel"
+  },
+  "UI246": {
+    "ru": "Операция остановлена (",
+    "en": "Operation stopped ("
+  },
+  "UI247": {
+    "ru": "Дождитесь завершения операции; окно пока нельзя закрыть.",
+    "en": "Wait for the operation to finish before closing."
+  },
+  "UI248": {
+    "ru": "Backup проверен",
+    "en": "Backup verified"
+  },
+  "UI249": {
+    "ru": "Config записан · XML и SHA-256 проверены",
+    "en": "Config written · XML and SHA-256 verified"
+  },
+  "UI250": {
+    "ru": "Служба остановлена; процесс завершён",
+    "en": "Service stopped; process exited"
+  },
+  "UI251": {
+    "ru": "Служба запущена",
+    "en": "Service started"
+  },
+  "UI252": {
+    "ru": "Остановка службы…",
+    "en": "Stopping service…"
+  },
+  "UI253": {
+    "ru": "Запуск службы…",
+    "en": "Starting service…"
+  },
+  "UI254": {
+    "ru": "Установка IPBan",
+    "en": "Installing IPBan"
+  },
+  "UI255": {
+    "ru": "Применение 6-24-30",
+    "en": "Applying 6-24-30"
+  },
+  "UI256": {
+    "ru": "Управление службой",
+    "en": "Service control"
+  },
+  "UI257": {
+    "ru": "Добавление адреса",
+    "en": "Adding address"
+  },
+  "UI258": {
+    "ru": "Удаление адреса",
+    "en": "Removing address"
+  },
+  "UI259": {
+    "ru": "Применение личного списка",
+    "en": "Applying private preset"
+  },
+  "UI260": {
+    "ru": "Разблокировка IP",
+    "en": "Unblocking IP"
+  },
+  "UI261": {
+    "ru": "Обновление IPBan",
+    "en": "Updating IPBan"
+  },
+  "UI262": {
+    "ru": "Запуск...",
+    "en": "Starting..."
+  },
+  "UI263": {
+    "ru": "Стартовая диагностика завершена.",
+    "en": "Startup diagnostics completed."
+  },
+  "UI264": {
+    "ru": "Не удалось завершить диагностику. Повторите проверку; подробности в логе.",
+    "en": "Diagnostics could not complete. Retry; see the log."
+  },
+  "UI265": {
+    "ru": "Выберите действие.",
+    "en": "Select an action."
+  },
+  "UI266": {
+    "ru": "Предыдущее подтверждение отменено.",
+    "en": "Previous confirmation cancelled."
+  },
+  "UI267": {
+    "ru": "Подтверждение отменено при смене страницы.",
+    "en": "Confirmation cancelled on navigation."
+  },
+  "UI268": {
+    "ru": "Операция отменена.",
+    "en": "Operation cancelled."
+  },
+  "UI269": {
+    "ru": "Выполняется…",
+    "en": "Working…"
+  },
+  "UI270": {
+    "ru": "Ошибка интерфейса",
+    "en": "UI error"
+  },
+  "UI271": {
+    "ru": "— Просмотр очищен. Нажмите «Обновить», чтобы перечитать источник.",
+    "en": "— View cleared. Select Refresh to read the source again."
+  },
+  "UI272": {
+    "ru": "— Нет совпадений",
+    "en": "— No matches"
+  },
+  "UI273": {
+    "ru": "Ошибка фильтра",
+    "en": "Filter error"
+  },
+  "UI274": {
+    "ru": "Нет строк для копирования",
+    "en": "No entries to copy"
+  },
+  "UI275": {
+    "ru": "Текущий просмотр не содержит выбранных записей.",
+    "en": "The current view has no selected entries."
+  },
+  "UI276": {
+    "ru": "Скопировано",
+    "en": "Copied"
+  },
+  "UI277": {
+    "ru": "Проблемные строки текущего просмотра.",
+    "en": "Problem entries in the current view."
+  },
+  "UI278": {
+    "ru": "Текст текущего источника с учётом фильтра и поиска.",
+    "en": "Current source text including active filter and search."
+  },
+  "UI279": {
+    "ru": "Ошибка буфера обмена",
+    "en": "Clipboard error"
+  },
+  "UI280": {
+    "ru": "Просмотр очищен",
+    "en": "View cleared"
+  },
+  "UI281": {
+    "ru": "Исходный файл не изменён. Автообновление приостановлено до Refresh или смены вкладки.",
+    "en": "Source file unchanged. Following is paused until Refresh or a tab change."
+  },
+  "UI282": {
+    "ru": "0 строк",
+    "en": "0 entries"
+  },
+  "UI283": {
+    "ru": "В read-only smoke файловый диалог не открывается.",
+    "en": "File picker is not opened in read-only smoke."
+  },
+  "UI284": {
+    "ru": "Сохранить текущий просмотр журнала",
+    "en": "Save current log view"
+  },
+  "UI285": {
+    "ru": "Текстовый файл (*.txt)|*.txt|Файл журнала (*.log)|*.log",
+    "en": "Text file (*.txt)|*.txt|Log file (*.log)|*.log"
+  },
+  "UI286": {
+    "ru": "Сохранение отменено",
+    "en": "Save cancelled"
+  },
+  "UI287": {
+    "ru": "Файлы не изменены.",
+    "en": "Files unchanged."
+  },
+  "UI288": {
+    "ru": "Ошибка выбора файла",
+    "en": "File picker error"
+  },
+  "UI289": {
+    "ru": "Сохранение",
+    "en": "Saving"
+  },
+  "UI290": {
+    "ru": "Экспорт текущего отфильтрованного текста…",
+    "en": "Exporting the current filtered text…"
+  },
+  "UI291": {
+    "ru": "Сохранено",
+    "en": "Saved"
+  },
+  "UI292": {
+    "ru": "Текущий просмотр сохранён. Исходные журналы не изменены.",
+    "en": "Current view saved. Source logs unchanged."
+  },
+  "UI293": {
+    "ru": "Ошибка сохранения",
+    "en": "Save error"
+  },
+  "UI294": {
+    "ru": "Полная строка · Raw",
+    "en": "Full line · Raw"
+  },
+  "UI295": {
+    "ru": "Длинный текст разделён на экранные фрагменты. Копирование и экспорт используют весь отфильтрованный просмотр.",
+    "en": "Long text is split into display fragments. Copy and export use the complete filtered view."
+  },
+  "UI296": {
+    "ru": "Полная выбранная строка · ",
+    "en": "Full selected line · "
+  },
+  "UI297": {
+    "ru": "Точный исходный текст · ",
+    "en": "Exact original text · "
+  },
+  "UI298": {
+    "ru": "Проблемные строки текущего просмотра; обычный native WARN не считается ошибкой.",
+    "en": "Problem entries in the current view; ordinary native WARN is not an error."
+  },
+  "UI299": {
+    "ru": "Действие не выполнено. ",
+    "en": "Action failed. "
+  },
+  "UI300": {
+    "ru": "6-24-30: требуется проверка",
+    "en": "6-24-30: check required"
+  },
+  "UI301": {
+    "ru": "Firewall: прочитан",
+    "en": "Firewall: readable"
+  },
+  "UI302": {
+    "ru": "Firewall: недоступен",
+    "en": "Firewall: unavailable"
+  },
+  "UI303": {
+    "ru": "Process: обнаружен",
+    "en": "Process: detected"
+  },
+  "UI304": {
+    "ru": "Process: отсутствует",
+    "en": "Process: absent"
+  },
+  "UI305": {
+    "ru": "Service path: подтверждён",
+    "en": "Service path: verified"
+  },
+  "UI306": {
+    "ru": "Service path: не подтверждён",
+    "en": "Service path: not verified"
+  },
+  "UI307": {
+    "ru": "Подробная техническая диагностика записана в полный журнал.",
+    "en": "Detailed technical diagnostics were written to the full log."
+  },
+  "nav.home": {
+    "ru": "Главная",
+    "en": "Home"
+  },
+  "nav.install": {
+    "ru": "Установка",
+    "en": "Install"
+  },
+  "nav.profile": {
+    "ru": "Защита 6-24-30",
+    "en": "6-24-30 protection"
+  },
+  "nav.check": {
+    "ru": "Проверка",
+    "en": "Check"
+  },
+  "nav.whitelist": {
+    "ru": "Белые списки",
+    "en": "Trusted Lists"
+  },
+  "nav.blocked": {
+    "ru": "Блокировки",
+    "en": "Blocks"
+  },
+  "nav.recent": {
+    "ru": "Последние блокировки",
+    "en": "Recent Blocks"
+  },
+  "nav.update": {
+    "ru": "Обновление",
+    "en": "Update"
+  },
+  "nav.recovery": {
+    "ru": "Восстановление",
+    "en": "Recovery"
+  },
+  "nav.service": {
+    "ru": "Служба IPBan",
+    "en": "IPBan service"
+  },
+  "nav.settings": {
+    "ru": "Настройки",
+    "en": "Settings"
+  },
+  "HeaderVersion": {
+    "ru": "Версия",
+    "en": "Version"
+  },
+  "Minimize": {
+    "ru": "Свернуть",
+    "en": "Minimize"
+  },
+  "Maximize": {
+    "ru": "Развернуть",
+    "en": "Maximize"
+  },
+  "Close": {
+    "ru": "Закрыть",
+    "en": "Close"
+  },
+  "CurrentOperation": {
+    "ru": "ТЕКУЩАЯ ОПЕРАЦИЯ",
+    "en": "CURRENT OPERATION"
+  },
+  "OpenLog": {
+    "ru": "Открыть полный лог",
+    "en": "Open full log"
+  },
+  "LogsFolder": {
+    "ru": "Папка логов",
+    "en": "Logs folder"
+  },
+  "LiveLog": {
+    "ru": "ЖУРНАЛ ОПЕРАЦИЙ",
+    "en": "OPERATION LOG"
+  },
+  "Time": {
+    "ru": "ВРЕМЯ",
+    "en": "TIME"
+  },
+  "Level": {
+    "ru": "УРОВЕНЬ",
+    "en": "LEVEL"
+  },
+  "Message": {
+    "ru": "СООБЩЕНИЕ",
+    "en": "MESSAGE"
+  },
+  "Source": {
+    "ru": "ИСТОЧНИК",
+    "en": "SOURCE"
+  },
+  "CloseLog": {
+    "ru": "Закрыть журнал",
+    "en": "Close log"
+  },
+  "LogSubtitle": {
+    "ru": "ЛОКАЛЬНЫЙ ПРОСМОТР · ИСТОЧНИКИ ТОЛЬКО ДЛЯ ЧТЕНИЯ",
+    "en": "LOCAL LOG VIEWER · READ-ONLY SOURCES"
+  },
+  "LogApp": {
+    "ru": "ЖУРНАЛ ПРИЛОЖЕНИЯ EXPC",
+    "en": "EXPC APPLICATION LOG"
+  },
+  "LogNative": {
+    "ru": "ИСХОДНЫЙ ЖУРНАЛ IPBAN",
+    "en": "IPBAN NATIVE LOG"
+  },
+  "CopyAll": {
+    "ru": "Копировать всё",
+    "en": "Copy all"
+  },
+  "CopyErrors": {
+    "ru": "Копировать ошибки",
+    "en": "Copy errors"
+  },
+  "ClearView": {
+    "ru": "Очистить просмотр",
+    "en": "Clear view"
+  },
+  "SaveAs": {
+    "ru": "Сохранить как…",
+    "en": "Save as…"
+  },
+  "Refresh": {
+    "ru": "Обновить",
+    "en": "Refresh"
+  },
+  "LoadFull": {
+    "ru": "Загрузить полностью",
+    "en": "Load fully"
+  },
+  "LoadHint": {
+    "ru": "Чтение до безопасного лимита; усечение будет явно указано",
+    "en": "Read up to a safe limit; truncation is explicitly reported"
+  },
+  "All": {
+    "ru": "Все",
+    "en": "All"
+  },
+  "Errors": {
+    "ru": "Ошибки",
+    "en": "Errors"
+  },
+  "Bans": {
+    "ru": "Баны",
+    "en": "Bans"
+  },
+  "Logins": {
+    "ru": "Входы",
+    "en": "Logins"
+  },
+  "Service": {
+    "ru": "Служба",
+    "en": "Service"
+  },
+  "Search": {
+    "ru": "Поиск",
+    "en": "Search"
+  },
+  "SearchHint": {
+    "ru": "Поиск по содержимому загруженных строк",
+    "en": "Search loaded entries"
+  },
+  "Follow": {
+    "ru": "Автопрокрутка",
+    "en": "Follow"
+  },
+  "SelectedLine": {
+    "ru": "ВЫБРАННАЯ СТРОКА",
+    "en": "SELECTED ENTRY"
+  },
+  "LogFooter": {
+    "ru": "Очистка меняет только просмотр. Исходные журналы не изменяются.",
+    "en": "Clear changes only the view. Source logs are unchanged."
+  },
+  "EntryCounts": {
+    "ru": "{0:N0} / {1:N0} строк",
+    "en": "{0:N0} / {1:N0} entries"
+  },
+  "EntrySuffix": {
+    "ru": " · Строк: {0:N0} / {1:N0}",
+    "en": " · Entries: {0:N0} / {1:N0}"
+  },
+  "RawRange": {
+    "ru": "{0:N0}–{1:N0} / {2:N0} символов · ← → фрагменты",
+    "en": "{0:N0}–{1:N0} / {2:N0} characters · ← → fragments"
+  },
+  "ReadError": {
+    "ru": "✕ Ошибка чтения: {0} (0x{1:X8})",
+    "en": "✕ Read error: {0} (0x{1:X8})"
+  },
+  "State": {
+    "ru": "СОСТОЯНИЕ",
+    "en": "STATE"
+  },
+  "Duration": {
+    "ru": "СРОК / СВЕДЕНИЯ",
+    "en": "DURATION / DETAIL"
+  },
+  "Count": {
+    "ru": "ЧИСЛО",
+    "en": "COUNT"
+  },
+  "Action": {
+    "ru": "ДЕЙСТВИЕ",
+    "en": "ACTION"
+  },
+  "IPAddress": {
+    "ru": "IP АДРЕС",
+    "en": "IP ADDRESS"
+  },
+  "state.PROTECTED": {
+    "ru": "ЗАЩИЩЕНО",
+    "en": "PROTECTED"
+  },
+  "state.NOT INSTALLED": {
+    "ru": "НЕ УСТАНОВЛЕН",
+    "en": "NOT INSTALLED"
+  },
+  "state.HEALTHY": {
+    "ru": "ИСПРАВНО",
+    "en": "HEALTHY"
+  },
+  "state.BROKEN": {
+    "ru": "ПОВРЕЖДЕНО",
+    "en": "BROKEN"
+  },
+  "state.ATTENTION": {
+    "ru": "ВНИМАНИЕ",
+    "en": "ATTENTION"
+  },
+  "state.RUNNING": {
+    "ru": "РАБОТАЕТ",
+    "en": "RUNNING"
+  },
+  "state.STOPPED": {
+    "ru": "ОСТАНОВЛЕН",
+    "en": "STOPPED"
+  },
+  "state.ABSENT": {
+    "ru": "ОТСУТСТВУЕТ",
+    "en": "ABSENT"
+  },
+  "state.ACTIVE": {
+    "ru": "АКТИВНО",
+    "en": "ACTIVE"
+  },
+  "state.NOT CONFIGURED": {
+    "ru": "НЕ НАСТРОЕНО",
+    "en": "NOT CONFIGURED"
+  },
+  "state.ENABLED": {
+    "ru": "ВКЛЮЧЁН",
+    "en": "ENABLED"
+  },
+  "state.DISABLED": {
+    "ru": "ОТКЛЮЧЁН",
+    "en": "DISABLED"
+  },
+  "state.REQUIRED": {
+    "ru": "ТРЕБУЕТСЯ",
+    "en": "REQUIRED"
+  },
+  "state.UNKNOWN": {
+    "ru": "НЕИЗВЕСТНО",
+    "en": "UNKNOWN"
+  },
+  "state.MISSING": {
+    "ru": "ОТСУТСТВУЕТ",
+    "en": "MISSING"
+  },
+  "state.INVALID XML": {
+    "ru": "ОШИБКА XML",
+    "en": "INVALID XML"
+  },
+  "state.UNREADABLE": {
+    "ru": "НЕДОСТУПНО",
+    "en": "UNREADABLE"
+  },
+  "state.CHECK LOG": {
+    "ru": "СМ. ЖУРНАЛ",
+    "en": "CHECK LOG"
+  },
+  "state.VALID": {
+    "ru": "КОРРЕКТНО",
+    "en": "VALID"
+  },
+  "state.STARTING": {
+    "ru": "ЗАПУСК",
+    "en": "STARTING"
+  },
+  "state.STOPPING": {
+    "ru": "ОСТАНОВКА",
+    "en": "STOPPING"
+  },
+  "state.PAUSED": {
+    "ru": "ПАУЗА",
+    "en": "PAUSED"
+  },
+  "state.CHECK": {
+    "ru": "ПРОВЕРИТЬ",
+    "en": "CHECK"
+  },
+  "state.Delayed Automatic": {
+    "ru": "Автоматически (отложенно)",
+    "en": "Delayed Automatic"
+  },
+  "state.Automatic (Delayed)": {
+    "ru": "Автоматически (отложенно)",
+    "en": "Delayed Automatic"
+  },
+  "state.Whitelist rule": {
+    "ru": "Правило Whitelist",
+    "en": "Whitelist rule"
+  },
+  "state.Block rule": {
+    "ru": "Правило блокировки",
+    "en": "Block rule"
+  },
+  "state.Installer": {
+    "ru": "Установка",
+    "en": "Installer"
+  },
+  "state.Config": {
+    "ru": "Конфигурация",
+    "en": "Config"
+  },
+  "state.Installation": {
+    "ru": "Установка",
+    "en": "Installation"
+  },
+  "state.Repair": {
+    "ru": "Исправить установку IPBan",
+    "en": "Repair IPBan installation"
+  },
+  "state.Reinstall over": {
+    "ru": "Переустановить IPBan поверх",
+    "en": "Reinstall IPBan over existing"
+  },
+  "state.Force Reinstall": {
+    "ru": "Принудительно переустановить IPBan",
+    "en": "Force reinstall IPBan"
+  },
+  "state.restart": {
+    "ru": "Перезапустить службу IPBan",
+    "en": "Restart IPBan service"
+  },
+  "state.remove": {
+    "ru": "Полностью удалить IPBan",
+    "en": "Remove IPBan completely"
+  },
+  "state.remove.confirm": {
+    "ru": "Полностью удалить IPBan?\nСлужба и автоматическая защита будут остановлены. Будет создана резервная копия. Старая установка будет сохранена для восстановления.",
+    "en": "Remove IPBan completely?\nThe service and automatic protection will stop. A backup will be created. The old installation will be retained for recovery."
+  },
+  "state.wizard.done": {
+    "ru": "✓ Защита активна",
+    "en": "✓ Protection active"
+  },
+  "Backend0": {
+    "ru": "Другая операция уже выполняется.",
+    "en": "Another operation is already running."
+  },
+  "Backend1": {
+    "ru": "XML некорректен; операция остановлена.",
+    "en": "Invalid XML; operation stopped."
+  },
+  "Backend2": {
+    "ru": "Установка не готова к операции. Откройте Восстановление.",
+    "en": "Installation is not ready. Open Recovery."
+  },
+  "Backend3": {
+    "ru": "IPBan уже установлен.",
+    "en": "IPBan is already installed."
+  },
+  "Backend4": {
+    "ru": "Частичная установка или pending reboot: используйте Восстановление.",
+    "en": "Partial installation or pending reboot: use Recovery."
+  },
+  "Backend5": {
+    "ru": "Установка проверена: ",
+    "en": "Installation verified: "
+  },
+  "Backend6": {
+    "ru": ". Следующий шаг — Включить 6-24-30.",
+    "en": ". Next step — enable 6-24-30."
+  },
+  "Backend7": {
+    "ru": "Официальный installer — загрузка / установка",
+    "en": "Official installer — download / installation"
+  },
+  "Backend8": {
+    "ru": "Контракт официального installer изменился.",
+    "en": "The official installer contract has changed."
+  },
+  "Backend9": {
+    "ru": "Installer завершился без подтверждённой корректной остановленной установки.",
+    "en": "Installer did not produce a verified healthy stopped installation."
+  },
+  "Backend10": {
+    "ru": "Private trusted list пуст; config не изменён.",
+    "en": "Private trusted list is empty; config unchanged."
+  },
+  "Backend11": {
+    "ru": "Некорректный IPv4.",
+    "en": "Invalid IPv4."
+  },
+  "Backend12": {
+    "ru": "IP уже находится в Whitelist.",
+    "en": "IP already exists in Whitelist."
+  },
+  "Backend13": {
+    "ru": "Запись уже отсутствует.",
+    "en": "Entry is already absent."
+  },
+  "Backend14": {
+    "ru": "Config сохранён, удаление из firewall Whitelist ещё не подтверждено.",
+    "en": "Config saved; removal from firewall Whitelist is not yet verified."
+  },
+  "Backend15": {
+    "ru": "Настройка переопределена в ipban.override.config. Изменение заблокировано, чтобы не объявить ложный PASS.",
+    "en": "Setting is overridden in ipban.override.config. Change blocked to prevent a false PASS."
+  },
+  "Backend16": {
+    "ru": "Config изменён другим процессом. Запись отменена.",
+    "en": "Config changed by another process. Write cancelled."
+  },
+  "Backend17": {
+    "ru": "Config сохранён; backup: ",
+    "en": "Config saved; backup: "
+  },
+  "Backend18": {
+    "ru": "IPBan должен быть запущен для обработки unban.txt.",
+    "en": "IPBan must be running to process unban.txt."
+  },
+  "Backend19": {
+    "ru": "IP присутствует в постоянном Blacklist. Сначала удалите его из Blacklist.",
+    "en": "IP exists in permanent Blacklist. Remove it from Blacklist first."
+  },
+  "Backend20": {
+    "ru": "Предыдущий unban.txt ещё не обработан. Повторите после обработки.",
+    "en": "Previous unban.txt is not yet processed. Retry after processing."
+  },
+  "Backend21": {
+    "ru": "Firewall недоступен; Unban отменён.",
+    "en": "Firewall unavailable; Unban cancelled."
+  },
+  "Backend22": {
+    "ru": "Firewall verification недоступна.",
+    "en": "Firewall verification unavailable."
+  },
+  "Backend23": {
+    "ru": "ATTENTION: timeout либо IP всё ещё заблокирован.",
+    "en": "ATTENTION: timeout or IP is still blocked."
+  },
+  "Backend24": {
+    "ru": "Не удалось определить latest version.",
+    "en": "Could not determine latest version."
+  },
+  "Backend25": {
+    "ru": "Latest изменился; проверьте и подтвердите заново.",
+    "en": "Latest version changed; check and confirm again."
+  },
+  "Backend26": {
+    "ru": "Обновление проверено; профиль и Whitelist сохранены.",
+    "en": "Update verified; profile and Whitelist preserved."
+  },
+  "Backend27": {
+    "ru": "ATTENTION: версия/профиль требует проверки. Используйте «Восстановить 6-24-30»; автоматическое исправление не выполнялось.",
+    "en": "ATTENTION: version/profile requires checking. Use Restore 6-24-30; no automatic repair was performed."
+  },
+  "Backend28": {
+    "ru": "IPBan запущен.",
+    "en": "IPBan started."
+  },
+  "Backend29": {
+    "ru": "IPBan остановлен. Автоматическая блокировка отключена.",
+    "en": "IPBan stopped. Automatic blocking disabled."
+  },
+  "Backend30": {
+    "ru": "IPBan не остановлен. Откройте Recovery.",
+    "en": "IPBan did not stop. Open Recovery."
+  },
+  "Backend31": {
+    "ru": "IPBan process still exists. Требуется Recovery.",
+    "en": "IPBan process still exists. Recovery required."
+  },
+  "Backend32": {
+    "ru": "PID/executable identity не подтверждена; kill заблокирован.",
+    "en": "PID/executable identity is not verified; kill blocked."
+  },
+  "Backend33": {
+    "ru": "Service не остановлен; дальнейшая операция заблокирована.",
+    "en": "Service not stopped; further operations blocked."
+  },
+  "Backend34": {
+    "ru": "IPBan registration не подтверждена.",
+    "en": "IPBan registration is not verified."
+  },
+  "Backend35": {
+    "ru": "Удаление регистрации требует остановленную подтверждённую службу.",
+    "en": "Deleting registration requires a verified stopped service."
+  },
+  "Backend36": {
+    "ru": "Служба marked for deletion. Перезагрузите Windows; переустановка остановлена.",
+    "en": "Service marked for deletion. Restart Windows; reinstallation stopped."
+  },
+  "Backend37": {
+    "ru": "Не удалось переименовать IPBan: возможен file lock. Данные сохранены. Закройте окна/процессы, удерживающие файлы, и повторите диагностику.",
+    "en": "Could not rename IPBan: possible file lock. Data retained. Close processes holding files, then retry diagnostics."
+  },
+  "Backend38": {
+    "ru": "Старая установка сохранена: ",
+    "en": "Old installation retained: "
+  },
+  "Backend39": {
+    "ru": "Restore требует остановленную службу.",
+    "en": "Restore requires a stopped service."
+  },
+  "Backend40": {
+    "ru": "SQLite backup не подтверждён как quiescent; restore заблокирован.",
+    "en": "SQLite backup is not verified as quiescent; restore blocked."
+  },
+  "Backend41": {
+    "ru": "Повреждённый ",
+    "en": "Invalid "
+  },
+  "Backend42": {
+    "ru": " оставлен только в recovery backup.",
+    "en": " retained only in the recovery backup."
+  },
+  "Backend43": {
+    "ru": "Service / config / firewall / Whitelist проверены. Security и IPBan log доступны на странице Проверка.",
+    "en": "Service / config / firewall / Whitelist verified. Security and IPBan logs are available on the Check page."
+  },
+  "Backend44": {
+    "ru": "\nЖурнал IPBan пока недоступен. Журнал приложения работает отдельно.",
+    "en": "\nIPBan log is not available yet. Application log is independent."
+  },
+  "Backend45": {
+    "ru": " проверен; ",
+    "en": " verified; "
+  },
+  "Backend46": {
+    "ru": " записан и проверен.",
+    "en": " written and verified."
+  },
+  "Backend47": {
+    "ru": "Config этой операцией не изменён.",
+    "en": "Config was not changed by this operation."
+  },
+  "Backend48": {
+    "ru": "Запись Whitelist была проверена; итоговое состояние config НЕ подтверждено, требуется диагностика.",
+    "en": "Whitelist write was verified; final config state is NOT verified. Run diagnostics."
+  },
+  "Backend49": {
+    "ru": "Исходный config подтверждён по backup / SHA-256. Автозапуск отменён.",
+    "en": "Original config verified against backup / SHA-256. Automatic start cancelled."
+  },
+  "Backend50": {
+    "ru": "Config восстановлен из backup; SHA-256 подтверждён. Автозапуск отменён.",
+    "en": "Config restored from backup; SHA-256 verified. Automatic start cancelled."
+  },
+  "Backend51": {
+    "ru": "Автоматический rollback НЕ подтверждён (",
+    "en": "Automatic rollback is NOT verified ("
+  },
+  "Backend52": {
+    "ru": "). Автозапуск отменён; требуется ручная проверка config / backup.",
+    "en": "). Automatic start cancelled; manually inspect config / backup."
+  },
+  "Backend53": {
+    "ru": "Service state НЕ подтверждено: ",
+    "en": "Service state is NOT verified: "
+  },
+  "Backend54": {
+    "ru": "; требуется диагностика.",
+    "en": "; diagnostics required."
+  },
+  "Backend55": {
+    "ru": "Введите IPv4 в формате a.b.c.d; CIDR, диапазоны и ведущие нули недопустимы.",
+    "en": "Enter IPv4 as a.b.c.d; CIDR, ranges and leading zeroes are not allowed."
+  },
+  "Backend56": {
+    "ru": "Reparse point в рабочем пути: операция остановлена.",
+    "en": "Reparse point in operational path: operation stopped."
+  },
+  "Backend57": {
+    "ru": "Не удалось запустить системную операцию.",
+    "en": "Could not start system operation."
+  },
+  "Backend58": {
+    "ru": "Системная операция превысила timeout. Требуется диагностика состояния.",
+    "en": "System operation timed out. Diagnose current state."
+  },
+  "Backend59": {
+    "ru": "Ожидался configuration.",
+    "en": "Expected configuration."
+  },
+  "Backend60": {
+    "ru": "Отсутствует appSettings.",
+    "en": "Missing appSettings."
+  },
+  "Backend61": {
+    "ru": "Неоднозначные appSettings.",
+    "en": "Ambiguous appSettings."
+  },
+  "Backend62": {
+    "ru": "Введите IPv4 в формате a.b.c.d.",
+    "en": "Enter IPv4 as a.b.c.d."
+  },
+  "Backend63": {
+    "ru": "Blacklist содержит неподдерживаемое выражение. Проверьте его вручную перед Unban.",
+    "en": "Blacklist contains an unsupported expression. Review it manually before Unban."
+  },
+  "Backend64": {
+    "ru": "Диагностика",
+    "en": "Diagnostics"
+  },
+  "Backend65": {
+    "ru": "Неопределённое состояние, installer marker или pending reboot: сначала устраните причину.",
+    "en": "Unknown state, installer marker or pending reboot: resolve it first."
+  },
+  "Backend66": {
+    "ru": "Repair требует исправные EXE и XML. Выберите переустановку.",
+    "en": "Repair requires valid EXE and XML. Select reinstall."
+  },
+  "Backend67": {
+    "ru": "Повреждённый XML: Reinstall over заблокирован.",
+    "en": "Invalid XML: Reinstall over blocked."
+  },
+  "Backend68": {
+    "ru": "Backup перед изменениями",
+    "en": "Backup before changes"
+  },
+  "Backend69": {
+    "ru": "Остановка службы",
+    "en": "Stopping service"
+  },
+  "Backend70": {
+    "ru": "Проверка результата",
+    "en": "Verifying result"
+  },
+  "LogPrefix0": {
+    "ru": "Приложение запущено",
+    "en": "Application started"
+  },
+  "LogPrefix1": {
+    "ru": "Приложение остановлено; код выхода: ",
+    "en": "Application stopped; exit code: "
+  },
+  "LogPrefix2": {
+    "ru": "Версия приложения: ",
+    "en": "Application version: "
+  },
+  "LogPrefix3": {
+    "ru": "Права запуска: ",
+    "en": "Elevation state: "
+  },
+  "LogPrefix4": {
+    "ru": "Обнаружено состояние IPBan: ",
+    "en": "Detected IPBan state: "
+  },
+  "LogPrefix5": {
+    "ru": "Состояние службы: ",
+    "en": "Service state: "
+  },
+  "LogPrefix6": {
+    "ru": "Классификация восстановления: ",
+    "en": "Recovery classification: "
+  },
+  "LogPrefix7": {
+    "ru": "Действие кнопки: ",
+    "en": "Button operation: "
+  },
+  "LogPrefix8": {
+    "ru": "Навигация: ",
+    "en": "GUI navigation: "
+  },
+  "LogPrefix9": {
+    "ru": "Результат операции: ",
+    "en": "Operation result: "
+  },
+  "LogPrefix10": {
+    "ru": "Стартовая инициализация",
+    "en": "Startup initialization"
+  },
+  "LogPrefix11": {
+    "ru": "Проверка службы IPBan",
+    "en": "Checking IPBan service"
+  },
+  "LogPrefix12": {
+    "ru": "Проверка конфигурации",
+    "en": "Checking config"
+  },
+  "LogPrefix13": {
+    "ru": "Проверка Firewall",
+    "en": "Checking firewall"
+  },
+  "LogPrefix14": {
+    "ru": "Проверка событий",
+    "en": "Checking telemetry"
+  },
+  "LogPrefix15": {
+    "ru": "Загрузка Whitelist",
+    "en": "Loading Whitelist"
+  },
+  "LogPrefix16": {
+    "ru": "Проверка состояния восстановления",
+    "en": "Checking Recovery state"
+  },
+  "LogPrefix17": {
+    "ru": "Стартовая диагностика завершена",
+    "en": "Startup diagnostics completed"
+  },
+  "LogPrefix18": {
+    "ru": "Итоговое состояние: ",
+    "en": "Final state: "
+  },
+  "LogPrefix19": {
+    "ru": "Полная версия IPBan: ",
+    "en": "IPBan informational version: "
+  },
+  "LogPrefix20": {
+    "ru": "Закрытие интерфейса",
+    "en": "GUI closing"
+  },
+  "LogPrefix21": {
+    "ru": "Операция отменена.",
+    "en": "Operation cancelled."
+  },
+  "LogPrefix22": {
+    "ru": "Подтверждена операция: ",
+    "en": "Confirmed operation: "
+  },
+  "LogPrefix23": {
+    "ru": "Диагностика: ",
+    "en": "Diagnostics: "
+  },
+  "LogPrefix24": {
+    "ru": "Приложение уже работает; повторный запуск остановлен.",
+    "en": "Application already running; duplicate launch stopped."
+  },
+  "LogPrefix25": {
+    "ru": "Администратор",
+    "en": "Administrator"
+  },
+  "LogPrefix26": {
+    "ru": "Обычный пользователь",
+    "en": "Standard user"
+  },
+  "restart.confirm": {
+    "ru": "Временно остановить и снова запустить IPBan? Конфигурация и Whitelist не изменяются. На время перезапуска автоматическая защита недоступна.",
+    "en": "Stop and start IPBan? Configuration and Whitelist are unchanged. Automatic protection is unavailable during restart."
+  },
+  "service.help": {
+    "ru": "Временная остановка отключает автоматическую блокировку. Конфигурация и Whitelist сохраняются. Перезапуск выполняет остановку и запуск с проверкой состояния.",
+    "en": "Temporary stop disables automatic blocking. Configuration and Whitelist are preserved. Restart stops and starts the service, then verifies its state."
+  },
+  "wizard.open": {
+    "ru": "Открыть шаг мастера",
+    "en": "Open wizard step"
+  },
+  "wizard.0": {
+    "ru": "Проверка состояния",
+    "en": "Check state"
+  },
+  "wizard.1": {
+    "ru": "Установка IPBan",
+    "en": "Install IPBan"
+  },
+  "wizard.2": {
+    "ru": "Добавить trusted IP",
+    "en": "Add trusted IPs"
+  },
+  "wizard.3": {
+    "ru": "Применить 6-24-30",
+    "en": "Apply 6-24-30"
+  },
+  "wizard.4": {
+    "ru": "Итоговая проверка",
+    "en": "Verify protection"
+  },
+  "wizard.5": {
+    "ru": "Готово · Главная",
+    "en": "Done · Home"
+  },
+  "policy.value.0": {
+    "ru": "6 ошибок",
+    "en": "6 failures"
+  },
+  "policy.value.1": {
+    "ru": "24 часа",
+    "en": "24 hours"
+  },
+  "policy.value.2": {
+    "ru": "7 суток",
+    "en": "7 days"
+  },
+  "policy.value.3": {
+    "ru": "30 суток",
+    "en": "30 days"
+  },
+  "policy.label.0": {
+    "ru": "Порог неудачных входов",
+    "en": "Failed-login threshold"
+  },
+  "policy.label.1": {
+    "ru": "Первая блокировка",
+    "en": "First ban"
+  },
+  "policy.label.2": {
+    "ru": "Повторная блокировка",
+    "en": "Repeat ban"
+  },
+  "policy.label.3": {
+    "ru": "Следующая блокировка",
+    "en": "Next ban"
+  },
+  "hero.policy": {
+    "ru": "6-24-30 АКТИВНО",
+    "en": "6-24-30 ACTIVE"
+  },
+  "hero.status": {
+    "ru": "СОСТОЯНИЕ IPBAN",
+    "en": "IPBAN STATUS"
+  },
+  "Security": {
+    "ru": "Защита · 6-24-30",
+    "en": "Security · 6-24-30"
+  },
+  "state.IPBan Service": {
+    "ru": "Служба IPBan",
+    "en": "IPBan Service"
+  },
+  "MessageTemplateInstall": {
+    "ru": "Установка проверена: {0}, {1}. Следующий шаг — Включить 6-24-30.",
+    "en": "Installation verified: {0}, {1}. Next: enable 6-24-30."
+  },
+  "MessageTemplatePrivate": {
+    "ru": "Применение private trusted list: {0} записей; существующий Whitelist сохраняется.",
+    "en": "Apply private trusted list: {0} entries; existing operational Whitelist will be preserved."
+  },
+  "MessageTemplateCorrupt": {
+    "ru": "Повреждённый {0} оставлен только в recovery backup.",
+    "en": "Invalid {0} retained only in the recovery backup."
+  },
+  "MessageTemplateService": {
+    "ru": "Ошибка операции службы: {0}. При 1072 требуется перезагрузка Windows.",
+    "en": "Service operation failed: {0}. При 1072 требуется reboot."
+  },
+  "Lifecycle0": {
+    "ru": "IPBan перезапущен; состояние проверено.",
+    "en": "IPBan restarted and verified."
+  },
+  "Lifecycle1": {
+    "ru": "Перезапуск IPBan не подтверждён; выполните диагностику.",
+    "en": "IPBan restart not verified; run diagnostics."
+  },
+  "Lifecycle2": {
+    "ru": "Удаление IPBan проверено. Резервные копии и старая установка сохранены.",
+    "en": "IPBan removal verified. Backups and the old installation are retained."
+  },
+  "Lifecycle3": {
+    "ru": "Удаление IPBan не завершено. Выполните диагностику; не переустанавливайте до проверки состояния.",
+    "en": "IPBan removal is incomplete. Run diagnostics; do not reinstall until the state is verified."
+  },
+  "Lifecycle4": {
+    "ru": "Полное удаление IPBan требует явного подтверждения.",
+    "en": "Full IPBan removal requires explicit confirmation."
+  },
+  "Lifecycle5": {
+    "ru": "Удаление запрещено: неизвестная служба, незавершённая установка или требуется перезагрузка Windows.",
+    "en": "Removal blocked: unknown identity, pending installer or Windows restart."
+  },
+  "Lifecycle6": {
+    "ru": "Неизвестное правило IPBan; удаление запрещено.",
+    "en": "Unrecognized IPBan rule; removal blocked"
+  },
+  "Lifecycle7": {
+    "ru": "Нелокальное правило IPBan; удаление запрещено.",
+    "en": "Non-local IPBan rule; removal blocked"
+  },
+  "Lifecycle8": {
+    "ru": "Правила Firewall изменились; удаление запрещено.",
+    "en": "Firewall rules changed; removal blocked"
+  },
+  "Lifecycle9": {
+    "ru": "Окно работающего Manager активировано.",
+    "en": "Existing Manager window activated."
+  },
+  "LogPrefix27": {
+    "ru": "Резервная копия восстановления: ",
+    "en": "Recovery backup: "
+  },
+  "LogPrefix28": {
+    "ru": "SHA256 официального installer: ",
+    "en": "Official installer SHA256: "
+  },
+  "Lifecycle10": {
+    "ru": "IP удалён из временной блокировки.",
+    "en": "IP removed from temporary ban."
+  },
+  "Lifecycle11": {
+    "ru": "Истёк срок ожидания запуска IPBan.",
+    "en": "IPBan start timeout."
+  },
+  "state.BROKEN_CONFIG": {
+    "ru": "ОШИБКА XML",
+    "en": "INVALID CONFIG"
+  },
+  "state.BROKEN_EXECUTABLE": {
+    "ru": "ОШИБКА EXE",
+    "en": "INVALID EXE"
+  },
+  "state.PARTIAL_INSTALL": {
+    "ru": "НЕПОЛНАЯ УСТАНОВКА",
+    "en": "PARTIAL INSTALL"
+  },
+  "state.ORPHAN_SERVICE": {
+    "ru": "ОСТАЛАСЬ СЛУЖБА",
+    "en": "ORPHAN SERVICE"
+  },
+  "state.ORPHAN_FILES": {
+    "ru": "ОСТАЛИСЬ ФАЙЛЫ",
+    "en": "ORPHAN FILES"
+  },
+  "state.HUNG_SERVICE": {
+    "ru": "СЛУЖБА ЗАВИСЛА",
+    "en": "SERVICE HUNG"
+  },
+  "state.NOT_INSTALLED": {
+    "ru": "НЕ УСТАНОВЛЕН",
+    "en": "NOT INSTALLED"
+  },
+  "NativeUnavailable": {
+    "ru": "— Журнал IPBan недоступен",
+    "en": "— IPBan log unavailable"
+  },
+  "HomeTimeline": {
+    "ru": "6 → 24ч → 7д → 30д",
+    "en": "6 → 24h → 7d → 30d"
+  },
+  "RemoveConfirmButton": {
+    "ru": "Подтвердить удаление",
+    "en": "Confirm removal"
+  },
+  "LogEvent0": {
+    "ru": "Просмотр лога: ошибка чтения",
+    "en": "Log viewer: read failed"
+  },
+  "LogEvent1": {
+    "ru": "Просмотр лога: обновление",
+    "en": "Log viewer: refresh"
+  },
+  "LogEvent2": {
+    "ru": "Просмотр лога: полная загрузка",
+    "en": "Log viewer: load full"
+  },
+  "LogEvent3": {
+    "ru": "Просмотр лога: очистка только просмотра",
+    "en": "Log viewer: clear view only"
+  },
+  "LogEvent4": {
+    "ru": "Просмотр лога: сохранение отображаемых записей",
+    "en": "Log viewer: save displayed selection"
+  },
+  "LogEvent5": {
+    "ru": "Закрытие запрещено: операция выполняется.",
+    "en": "Close blocked: operation in progress."
+  },
+  "LogEvent6": {
+    "ru": "Стартовая диагностика завершилась ошибкой; итоговое состояние не проверено.",
+    "en": "Startup diagnostics failed; final state not verified."
+  },
+  "ProtectionVerifyFailed": { "ru": "Защита не подтверждена: ", "en": "Protection not verified: " },
+  "verify.INSTALLATION": { "ru": "состояние установки", "en": "installation state" },
+  "verify.PROFILE": { "ru": "неверный config или профиль 6-24-30", "en": "invalid config or 6-24-30 profile" },
+  "verify.SERVICE": { "ru": "служба не работает", "en": "service is not running" },
+  "verify.PROCESS_IDENTITY": { "ru": "процесс IPBan не подтверждён", "en": "IPBan process identity is not confirmed" },
+  "verify.STARTUP": { "ru": "неверный тип запуска службы", "en": "incorrect service startup type" },
+  "verify.FIREWALL_READ": { "ru": "Firewall недоступен для проверки", "en": "Firewall cannot be verified" },
+  "verify.FIREWALL_DISABLED": { "ru": "Firewall отключён", "en": "Firewall is disabled" },
+  "verify.BLOCK_DISABLED": { "ru": "правило блокировки IPBan отключено", "en": "IPBan block rule is disabled" },
+  "verify.BLOCK_MISSING": { "ru": "активное правило блокировки IPBan отсутствует", "en": "enabled IPBan block rule is missing" },
+  "verify.TRUSTED_CONFIG": { "ru": "доверенный список не сохранён в config", "en": "trusted list was not preserved in config" },
+  "verify.TRUSTED_FIREWALL": { "ru": "доверенный список не покрыт активным Firewall rule", "en": "trusted list is not covered by an enabled Firewall rule" },
+  "TrustedLoad": { "ru": "Загрузить из файла", "en": "Load from file" },
+  "TrustedSave": { "ru": "Сохранить в файл", "en": "Save to file" },
+  "TrustedTxtFilter": { "ru": "Текстовые файлы (*.txt)|*.txt", "en": "Text files (*.txt)|*.txt" },
+  "TrustedFileCancelled": { "ru": "Выбор файла отменён; изменений нет.", "en": "File selection cancelled; no changes." },
+  "TrustedLoading": { "ru": "Загрузка личного списка...", "en": "Loading personal list..." },
+  "TrustedSaving": { "ru": "Сохранение личного списка...", "en": "Saving personal list..." },
+  "MessageTemplateTrustedLoaded": { "ru": "Загружено: {0}. Пропущено: {1}.", "en": "Loaded: {0}. Skipped: {1}." },
+  "MessageTemplateTrustedSaved": { "ru": "Сохранено: {0}.", "en": "Saved: {0}." },
+  "MessageTemplateTrustedRejected": { "ru": "TXT: неверная запись {0}: {1}", "en": "TXT invalid entry {0}: {1}" },
+  "TrustedNotApplied": { "ru": "Личный список обновлён. Для записи в IPBan нажмите «Применить мой список».", "en": "Personal list updated. Use Apply my list to write it to IPBan." },
+  "TrustedInvalidInLog": { "ru": "Неверные записи — в журнале операций.", "en": "Invalid entries are listed in the operation log." },
+  "TrustedLoadFailed": { "ru": "Не удалось загрузить TXT. Требуется UTF-8, не более 64 КиБ. IPBan config не изменён.", "en": "Could not load TXT. UTF-8, up to 64 KiB is required. IPBan config was not changed." },
+  "TrustedSaveFailed": { "ru": "Не удалось сохранить TXT. Проверьте путь и права доступа.", "en": "Could not save TXT. Check the path and access permissions." },
+  "state.integrated log viewer": {
+    "ru": "просмотр полного лога",
+    "en": "integrated log viewer"
+  }
+}

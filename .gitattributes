@@ -1,0 +1,4 @@
+# Keep upstream legal notices byte-for-byte, including their original whitespace.
+licenses/** -text -whitespace
+assets/IPBan-Hacker.webp binary
+README.md text eol=lf

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><IsPackable>false</IsPackable><IsTestProject>true</IsTestProject></PropertyGroup>
+ <ItemGroup>
+  <Using Include="System.IO"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\OperationalLayout.cs" Link="Presentation\OperationalLayout.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\InstallPresentation.cs" Link="Presentation\InstallPresentation.cs"/>
+  <Resource Include="..\..\assets\logo_Header_left.png" Link="Brand\logo_Header_left.png"/>
+  <Resource Include="..\..\assets\logo_Footer_left_ui.png" Link="Brand\logo_Footer_left_ui.png"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\BlockDifferencePresentation.cs" Link="Presentation\BlockDifferencePresentation.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\AccentMotion.cs" Link="Presentation\AccentMotion.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\ProtectionCardRenderer.cs" Link="Presentation\ProtectionCardRenderer.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\L.cs" Link="Presentation\L.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\HeaderPresentation.cs" Link="Presentation\HeaderPresentation.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\WindowPlacementStore.cs" Link="Presentation\WindowPlacementStore.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\UserPreferences.cs" Link="Presentation\UserPreferences.cs"/>
+  <EmbeddedResource Include="..\..\src\EXPC.IPBanManager.App\Strings.json" LogicalName="EXPC.Strings.json"/>
+  <Using Include="System.Net.Http"/>
+  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/>
+  <PackageReference Include="xunit" Version="2.9.3"/>
+  <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5"><PrivateAssets>all</PrivateAssets></PackageReference>
+  <ProjectReference Include="..\..\src\EXPC.IPBanManager.Infrastructure.Windows\EXPC.IPBanManager.Infrastructure.Windows.csproj"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\StatusPresentation.cs" Link="Presentation\StatusPresentation.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\UiActionState.cs" Link="Presentation\UiActionState.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\StartupState.cs" Link="Presentation\StartupState.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\StartupIndicator.cs" Link="Presentation\StartupIndicator.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\ActionRecommendations.cs" Link="Presentation\ActionRecommendations.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\AddressPresentation.cs" Link="Presentation\AddressPresentation.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\NavigationInputGate.cs" Link="Presentation\NavigationInputGate.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\LogPresentation.cs" Link="Presentation\LogPresentation.cs"/>
+  <Compile Include="..\..\src\EXPC.IPBanManager.App\LogReadService.cs" Link="Presentation\LogReadService.cs"/>
+  <None Include="..\..\src\EXPC.IPBanManager.App\App.xaml" Link="AppTheme.xaml" CopyToOutputDirectory="PreserveNewest"/>
+ </ItemGroup>
+</Project>
