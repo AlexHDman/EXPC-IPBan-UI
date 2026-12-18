@@ -1,88 +1,89 @@
-<p align="center"><img src="assets/IPBan-Hacker.webp" width="100%" alt="EXPC IPBan UI — проверка IP-адреса и блокировка доступа / IP address check and access denial"></p>
+![EXPC IPBan UI — мониторинг и блокировка IP-адресов](assets/IPBan-Hacker.webp)
+
+**Русский** · [English](README_EN.md) · [История версий](CHANGELOG.md) · [GitHub Releases](https://github.com/AlexHDman/EXPC-IPBan-UI/releases)
 
 # EXPC IPBan UI
 
-[Русский](#ru) · [English](#en)
+Независимый графический интерфейс EXPC для [Digital Ruby IPBan](https://github.com/DigitalRuby/IPBan) в Windows x64. Приложение помогает администратору видеть неудачные входы, диагностировать защиту, управлять доверенными адресами и блокировками.
 
-<a id="ru"></a>
-## Русский
+Движок IPBan анализирует события входа и применяет правила блокировки. EXPC IPBan UI управляет его настройками и отображает результаты. Проект разрабатывается независимо от Digital Ruby.
 
-**EXPC IPBan UI** — независимый графический интерфейс для управления [IPBan](https://github.com/DigitalRuby/IPBan) в Windows. Он помогает администратору отслеживать неудачные попытки входа и управлять блокировками IP-адресов.
+| Версия UI | Статус |
+| --- | --- |
+| **0.6.8** | Development Preview, исходный код в публичной ветке `main` |
+| **0.6.9** | Рабочая версия, развёрнутая на серверах владельца |
+| **0.6.10** | Локально проверенный установщик с полной деинсталляцией |
+| **0.7.0** | Тестовая сборка, приёмка PARTIAL |
 
-Служба IPBan от Digital Ruby анализирует события входа и блокирует адреса по заданным правилам. EXPC разрабатывает графическую оболочку. Это самостоятельный проект, не связанный с Digital Ruby.
+[Подробная история версий](CHANGELOG.md)
 
-В анимации показаны демонстрационные адреса. Открытый замок обозначает проверку адреса, закрытый — отказ в доступе.
+## Что нового
 
-<a id="en"></a>
-## English
+### 0.6.9 — история повторных попыток
 
-**EXPC IPBan UI** is an independent Windows interface for [IPBan](https://github.com/DigitalRuby/IPBan). It helps administrators review failed sign-in attempts and manage blocked IP addresses.
+- Адрес появляется в списке повторных входов со второй зарегистрированной неудачи.
+- Доступны попытки сегодня и за всю сохранённую историю, дни активности, протокол, время и отметка «Возвращался».
+- Главная страница показывает ежедневные неудачные входы, последнюю попытку, активные блокировки и доступ к истории банов.
+- История читается из доступных журналов IPBan и сохраняется локально. Успешные входы исключаются.
 
-Digital Ruby’s IPBan service analyzes sign-in events and blocks addresses according to configured rules. EXPC develops the graphical interface independently and is not affiliated with Digital Ruby.
+### 0.6.10 — деинсталляция
 
-The animation uses example addresses. An open padlock means the address is being checked. A closed padlock means access was denied.
+Подтверждённое удаление Manager также удаляет проверенную службу Digital Ruby IPBan, принадлежащие ей правила и распознанные файлы продукта. Обновление сохраняет рабочую службу, конфигурацию и данные.
 
----
+В Windows Sandbox проверены 8 из 8 сценариев установки, обновления, удаления и отложенного удаления после перезагрузки. Использован IPBan Free 4.1.0.
 
-[IPBan · Digital Ruby](https://github.com/DigitalRuby/IPBan) · [EXPC · AlexHDman](https://github.com/AlexHDman)
+### 0.7.0 — тестовая сборка
 
-## License / Лицензия
+- RDP, настроенный порт, TCP listener, принадлежность слушателя и активные профили Windows Firewall в разделе «Защита».
+- Подтверждение снятия блокировки IPv4/IPv6 по двум последовательным проверкам правил IPBan.
+- Аналитика подсетей IPv4 /24 и IPv6 /64 с детализацией по IP.
+- Ограниченное асинхронное чтение вывода внешних процессов, тайм-ауты, отмена и управление собственным деревом процессов.
 
-**Русский.** Собственный код EXPC IPBan UI: Proprietary License — All Rights Reserved.
-Copyright (c) 2026 AlexHDman / EXPC. Без письменного разрешения правообладателя
-запрещены распространение, модификация и коммерческое использование, кроме прав,
-предоставленных законом и условиями GitHub. См. [LICENSE](LICENSE).
-Сторонние компоненты сохраняют свои лицензии, включая MIT-лицензию Digital Ruby
-IPBan: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**727/727 автоматических тестов прошли.** Установка и запуск точного тестового пакета в Windows Sandbox подтверждены. Открыты проверка светлой темы, физического DPI и полного сценария разблокировки с реальным движком, включая историю после перезапуска. Покрытие всех вариантов дочерних процессов и полевых конфигураций RDP также требует дополнительных проверок.
 
-**English.** Original EXPC IPBan UI code: Proprietary License — All Rights Reserved.
-Copyright (c) 2026 AlexHDman / EXPC. Redistribution, modification and commercial
-use require the copyright holder's written permission, except for rights provided
-by law and GitHub's terms. See [LICENSE](LICENSE). Third-party components retain
-their respective licenses, including Digital Ruby IPBan's MIT license; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## Скриншоты 0.7.0
 
-## 0.6.8 Development Preview
+Реальный WPF-рендер тестовой сборки, снятый offscreen при 1440×940 с синтетическими адресами. Нажмите на миниатюру для просмотра в полном размере.
 
-**Русский.** Windows x64, .NET 10 и WPF. Интерфейс показывает состояние службы,
-конфигурации 6-24-30, доверенных адресов и правил Windows Firewall. Постоянные
-и текущие автоматические блокировки показаны отдельно. Поддерживаются импорт
-и экспорт локального списка в TXT, просмотр журналов и экспорт карточки защиты.
-Эти сценарии проверяются на синтетических данных. Каналы Stable/Frontier видны
-на странице восстановления. Переключение и откат из интерфейса отключены.
+| Диагностика RDP и Firewall | Подсети и детализация по IP |
+| --- | --- |
+| [![RDP и Firewall, 0.7.0](assets/screenshots/v070/ru-rdp.png)](assets/screenshots/v070/ru-rdp.png) | [![Подсети, 0.7.0](assets/screenshots/v070/ru-subnets.png)](assets/screenshots/v070/ru-subnets.png) |
 
-**English.** Windows x64, .NET 10 and WPF. The interface reports service status,
-the 6-24-30 profile, trusted addresses and Windows Firewall coverage. Permanent
-blocks and current automatic bans are shown separately. The UI supports local
-TXT list import/export, log viewing and protection-card export. Automated
-checks use synthetic data. The recovery page displays Stable and Frontier
-channels. Switching and rollback from the UI are disabled.
+## Публичная версия 0.6.8
 
-Build and test from the repository root with the Windows .NET 10 SDK:
+| Главная | Белые списки | Обновление и восстановление |
+| --- | --- | --- |
+| [![Главная](assets/screenshots/ru-home.png)](assets/screenshots/ru-home.png) | [![Белые списки](assets/screenshots/ru-whitelist.png)](assets/screenshots/ru-whitelist.png) | [![Обновление и восстановление](assets/screenshots/ru-maintenance.png)](assets/screenshots/ru-maintenance.png) |
+
+Скриншоты WPF с синтетическими данными. Версия 0.6.8 показывает службу, профиль 6-24-30, доверенные адреса, правила Firewall и журналы. Поддерживает TXT-импорт и экспорт персонального списка, а также карточку защиты. Stable/Frontier отображаются в интерфейсе, переключение и откат каналов отключены.
+
+## Требования и получение
+
+- Windows x64 с поддержкой .NET 10, права администратора.
+- Движок устанавливается отдельно. [Официальный IPBan и его загрузки](https://github.com/DigitalRuby/IPBan/releases). IPBan Free 4.1.0 — версия движка, использованная при проверках 0.6.10.
+- Для сборки публичного исходного кода 0.6.8 нужен Windows .NET 10 SDK.
+
+Готовые установщики EXPC 0.6.9–0.7.0 распространялись только локально. В [GitHub Releases](https://github.com/AlexHDman/EXPC-IPBan-UI/releases) пока нет опубликованных бинарных релизов.
+
+Из корня клонированного репозитория:
 
 ```powershell
 dotnet restore EXPC-IPBan.sln --configfile NuGet.Config
 dotnet build EXPC-IPBan.sln -c Release --no-restore
 dotnet test EXPC-IPBan.sln -c Release --no-build --no-restore
+dotnet publish src/EXPC.IPBanManager.App -c Release -r win-x64 --self-contained true
 ```
 
-## Скриншоты / Screenshots
+Команда publish создаёт EXE версии публичных исходников в каталоге publish. Запуск и проверка настроек движка требуют административных прав. Перед изменением действующей защиты сохраните конфигурацию и данные IPBan.
 
-Offscreen WPF, 1440×940, синтетические данные. Нажми на миниатюру, чтобы открыть
-оригинал. / Offscreen WPF with synthetic data. Click a thumbnail for the original.
+## Известные ограничения
 
-| Русский | English |
-| --- | --- |
-| <a href="assets/screenshots/ru-home.png"><img src="assets/screenshots/ru-home.png" width="360" alt="Главная"></a> | <a href="assets/screenshots/en-home.png"><img src="assets/screenshots/en-home.png" width="360" alt="Home"></a> |
-| <a href="assets/screenshots/ru-whitelist.png"><img src="assets/screenshots/ru-whitelist.png" width="360" alt="Белые списки"></a> | <a href="assets/screenshots/en-whitelist.png"><img src="assets/screenshots/en-whitelist.png" width="360" alt="Trusted Lists"></a> |
-| <a href="assets/screenshots/ru-maintenance.png"><img src="assets/screenshots/ru-maintenance.png" width="360" alt="Обновление и восстановление"></a> | <a href="assets/screenshots/en-maintenance.png"><img src="assets/screenshots/en-maintenance.png" width="360" alt="Update and Recovery"></a> |
+В публичном 0.6.8 ранее наблюдалось редкое несовпадение байтов PNG при экспорте англоязычной карточки. Строгое сравнение сохраняется в тесте. 0.7.0 проходит тестовую приёмку, статус указан в истории версий.
 
-## Известные проблемы / Known Issues
+## Лицензия
 
-**Русский.** В тесте экспорта карточки защиты на английском ранее наблюдалось
-редкое расхождение байтов PNG. Оно не повторилось в 20 последовательных
-прогонах. Причина пока не установлена. Строгое сравнение байтов остаётся в тесте.
+Собственный код EXPC IPBan UI: Proprietary License — All Rights Reserved. Copyright (c) 2026 AlexHDman / EXPC. Без письменного разрешения правообладателя запрещены распространение, модификация и коммерческое использование, кроме прав, предоставленных законом и условиями GitHub. [LICENSE](LICENSE)
 
-**English.** The English protection-card export test previously observed an
-intermittent PNG byte mismatch. It did not recur in 20 consecutive runs. The
-cause is still unknown. The test continues to require exact byte equality.
+Сторонние компоненты сохраняют свои лицензии, включая MIT-лицензию Digital Ruby IPBan. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
+[EXPC · AlexHDman](https://github.com/AlexHDman) · [Digital Ruby IPBan](https://github.com/DigitalRuby/IPBan)
